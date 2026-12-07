@@ -3,156 +3,120 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d16">
 <title>Alma de Alambique | Music Platform</title>
 <style>
 :root {
-  --bg:#0b0d16;
-  --panel:#121522;
-  --card:#171b2b;
-  --purple:#8875ff;
-  --cyan:#38d9ed;
-  --text:#f4f4fa;
-  --muted:#9298ad;
+ --bg:#0b0d16;--panel:#121522;--card:#171b2b;
+ --purple:#8875ff;--cyan:#38d9ed;
+ --text:#f4f4fa;--muted:#9298ad;
 }
 *{box-sizing:border-box}
-body {
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh;padding-bottom:100px}
-.sidebar {
-  width:235px;background:#0e111d;padding:28px 20px;
-  border-right:1px solid #25283a;position:fixed;
-  top:0;bottom:95px;left:0;overflow-y:auto;z-index:5;
+.sidebar{
+ width:235px;background:#0e111d;padding:25px 18px;
+ border-right:1px solid #25283a;position:fixed;
+ top:0;bottom:90px;left:0;overflow:auto;z-index:5
 }
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}
-.brand-icon {
-  width:43px;height:43px;border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#7664ee,#27cce8);
-  font-size:22px;color:white;
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:40px}
+.brand-icon{
+ width:43px;height:43px;border-radius:12px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#7664ee,#27cce8);
+ font-size:22px
 }
-.brand-name{font-size:16px;font-weight:800;letter-spacing:1px}
-.brand-sub{font-size:9px;color:var(--purple);letter-spacing:2px;margin-top:4px}
-.nav-label{font-size:10px;color:#666d83;letter-spacing:2px;margin:28px 10px 12px}
-.nav button {
-  display:flex;align-items:center;gap:13px;width:100%;
-  padding:13px 12px;border:0;border-radius:9px;
-  color:var(--muted);background:transparent;text-align:left;
-  font-size:13px;margin:4px 0;transition:.2s;
+.brand-name{font-weight:800;letter-spacing:1px}
+.brand-sub{font-size:9px;color:#a99aff;letter-spacing:2px;margin-top:4px}
+.nav-label{font-size:10px;color:#666d83;letter-spacing:2px;margin:25px 9px 10px}
+.nav button{
+ display:block;width:100%;text-align:left;padding:13px 12px;
+ margin:4px 0;border:0;border-radius:9px;
+ color:var(--muted);background:transparent;font-size:13px
 }
-.nav button:hover,.nav button.active {
-  color:white;background:#22243a;
-}
+.nav button:hover,.nav button.active{background:#22243a;color:white}
 .nav button.active{box-shadow:inset 3px 0 var(--purple)}
-.nav-icon{font-size:18px;width:22px;text-align:center}
-.sidebar-note {
-  margin-top:35px;padding:15px;background:#171b2b;
-  border-radius:12px;color:var(--muted);font-size:11px;line-height:1.6;
+.sidebar-note{
+ margin-top:30px;padding:15px;background:#171b2b;
+ border-radius:12px;color:var(--muted);font-size:11px;line-height:1.6
 }
 .main{margin-left:235px;width:calc(100% - 235px);padding:30px 4%}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.greeting{font-size:12px;color:var(--muted)}
+.greeting{font-size:11px;color:var(--muted)}
 .topbar h2{font-size:21px;margin:7px 0}
-.search {
-  background:#171b2b;border:1px solid #292d43;
-  border-radius:30px;padding:12px 17px;color:white;
-  width:min(300px,100%);outline:none;
+.search{
+ background:#171b2b;border:1px solid #292d43;
+ border-radius:30px;padding:12px 17px;color:white;
+ width:min(300px,100%);outline:none
 }
-.search:focus{border-color:var(--purple)}
-.hero {
-  margin:32px 0 36px;padding:38px;
-  min-height:265px;border-radius:20px;overflow:hidden;
-  position:relative;
-  background:linear-gradient(115deg,#27204e,#171e3d 55%,#102d40);
-  border:1px solid #45406c;
+.hero{
+ margin:30px 0 35px;padding:38px;min-height:260px;
+ border-radius:20px;background:linear-gradient(115deg,#27204e,#171e3d 55%,#102d40);
+ border:1px solid #45406c
 }
-.hero:after {
-  content:"";position:absolute;width:350px;height:350px;
-  border-radius:50%;right:-80px;top:-140px;
-  background:radial-gradient(circle,#806cff66,transparent 68%);
-}
-.hero-content{position:relative;z-index:1;max-width:540px}
 .eyebrow{color:#a99cff;font-size:10px;letter-spacing:3px;font-weight:bold}
-.hero h1{font-size:clamp(30px,4vw,48px);margin:15px 0 10px;line-height:1.08}
-.hero p{color:#c0c2d3;font-size:14px;line-height:1.7;max-width:430px}
-.primary {
-  border:0;border-radius:30px;padding:13px 22px;
-  background:linear-gradient(100deg,#8068f5,#39cde5);
-  color:white;font-weight:700;margin-top:12px;
+.hero h1{font-size:clamp(30px,4vw,47px);margin:15px 0 10px}
+.hero p{color:#c0c2d3;font-size:14px;line-height:1.7;max-width:470px}
+.primary,.secondary{
+ border:0;border-radius:30px;padding:12px 20px;
+ background:linear-gradient(100deg,#8068f5,#39cde5);
+ color:white;font-weight:bold;margin-top:10px
 }
+.secondary{background:#282c43;border:1px solid #454a62}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 17px}
 .section-head h2{font-size:19px;margin:0}
-.section-head span{font-size:11px;color:var(--muted)}
-.track-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
-.track {
-  background:var(--card);border:1px solid #24283b;
-  border-radius:14px;padding:12px;min-width:0;transition:.2s;
+.section-head span{font-size:10px;color:var(--muted)}
+.track-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.track{
+ background:var(--card);border:1px solid #24283b;
+ border-radius:14px;padding:12px;min-width:0
 }
-.track:hover{transform:translateY(-4px);border-color:#6255b7}
-.cover {
-  aspect-ratio:1;border-radius:10px;display:flex;
-  align-items:center;justify-content:center;position:relative;
-  overflow:hidden;margin-bottom:13px;
+.cover{
+ width:100%;aspect-ratio:1;border-radius:10px;
+ object-fit:cover;display:block;margin-bottom:13px
 }
-.cover:before {
-  content:"";position:absolute;width:75%;height:75%;
-  border-radius:50%;border:1px solid #ffffff40;
-  box-shadow:0 0 45px #ffffff20;
+.placeholder{
+ aspect-ratio:1;border-radius:10px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#29215a,#8054a9,#38bde0);
+ font-size:45px;margin-bottom:13px
 }
-.cover-symbol{font-size:46px;z-index:1;text-shadow:0 0 25px #fff8}
-.cover-1{background:linear-gradient(135deg,#26215a,#8054a9,#e17b9d)}
-.cover-2{background:linear-gradient(135deg,#102f4a,#276d86,#6e6de0)}
-.cover-3{background:linear-gradient(135deg,#29213d,#754d8e,#d16b9d)}
-.cover-4{background:linear-gradient(135deg,#123d43,#247d79,#7b70c8)}
-.cover-5{background:linear-gradient(135deg,#39254d,#a04d80,#e3a45e)}
 .track h3{font-size:13px;margin:5px 0;line-height:1.4}
 .track p{font-size:11px;color:var(--muted);margin:5px 0}
-.track-actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-.play {
-  width:34px;height:34px;border:0;border-radius:50%;
-  background:linear-gradient(135deg,#8068f5,#37cce4);color:white;
+.track-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.play{
+ width:35px;height:35px;border:0;border-radius:50%;
+ background:linear-gradient(135deg,#8068f5,#37cce4);color:white
 }
-.download {
-  background:transparent;border:1px solid #454a62;color:#c7c9d8;
-  padding:7px 10px;border-radius:20px;font-size:10px;
+.small-btn{
+ border:1px solid #454a62;background:transparent;color:#d6d8e5;
+ border-radius:20px;padding:8px 10px;font-size:10px;text-decoration:none
 }
-.download:disabled{opacity:.4;cursor:not-allowed}
-.empty {
-  color:var(--muted);font-size:13px;padding:24px;
-  background:#141827;border-radius:12px;line-height:1.7;
+.small-btn:disabled{opacity:.4}
+.panel{
+ background:#151a2a;border:1px solid #292e45;
+ border-radius:15px;padding:22px;margin-top:22px;line-height:1.7
 }
-.playlists{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.playlist {
-  padding:22px;border-radius:13px;background:linear-gradient(135deg,#202343,#182c3e);
-  border:1px solid #30334e;
+.panel h2{font-size:20px}
+.lyrics{white-space:pre-line;color:#d8d9e6;line-height:1.9;font-size:14px}
+.license{font-size:12px;color:#b7bbce;line-height:1.8}
+.player{
+ position:fixed;z-index:10;bottom:0;left:0;right:0;
+ height:88px;background:#111522f5;backdrop-filter:blur(18px);
+ border-top:1px solid #303449;display:flex;align-items:center;
+ padding:12px 22px;gap:20px
 }
-.playlist h3{font-size:14px;margin:0 0 8px}
-.playlist p{font-size:11px;color:var(--muted);margin:0}
-.player {
-  position:fixed;z-index:10;bottom:0;left:0;right:0;
-  height:88px;background:#111522f5;backdrop-filter:blur(18px);
-  border-top:1px solid #303449;display:flex;align-items:center;
-  padding:12px 25px;gap:20px;
-}
-.now-playing{display:flex;align-items:center;gap:12px;width:25%;min-width:0}
-.mini-cover {
-  width:48px;height:48px;border-radius:8px;flex-shrink:0;
-  background:linear-gradient(135deg,#8068f5,#38d9ed);
-  display:grid;place-items:center;font-size:20px;
-}
-.now-playing strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-playing{display:flex;align-items:center;gap:11px;width:25%;min-width:0}
+.mini-cover{width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.now-playing strong{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .now-playing small{font-size:10px;color:var(--muted)}
 .controls{flex:1;display:flex;align-items:center;flex-direction:column;gap:8px}
 .control-buttons{display:flex;align-items:center;gap:22px}
 .control-buttons button{background:none;border:0;color:#d7d9e7;font-size:17px}
-.control-buttons .main-play {
-  background:white;color:#151827;border-radius:50%;
-  width:32px;height:32px;font-size:14px;
+.control-buttons .main-play{
+ background:white;color:#151827;border-radius:50%;width:32px;height:32px
 }
 .progress-row{display:flex;align-items:center;gap:10px;width:min(440px,100%)}
 .progress-row small{font-size:9px;color:var(--muted)}
@@ -160,297 +124,306 @@ button{cursor:pointer}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#917bff,#38d9ed);border-radius:10px}
 .volume{width:90px;color:var(--muted);font-size:12px}
 .volume input{width:65px;accent-color:var(--purple)}
-.toast {
-  position:fixed;bottom:110px;left:50%;transform:translateX(-50%);
-  background:#272b42;color:white;padding:12px 20px;border-radius:30px;
-  font-size:12px;display:none;z-index:20;border:1px solid #555078;
+.toast{
+ position:fixed;bottom:105px;left:50%;transform:translateX(-50%);
+ background:#272b42;color:white;padding:12px 20px;border-radius:30px;
+ font-size:12px;display:none;z-index:20
 }
-.mobile-menu{display:none}
-@media(max-width:950px){
-  .track-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+@media(max-width:950px){.track-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
-  .sidebar{display:none}
-  .main{margin:0;width:100%;padding:20px 17px}
-  .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .hero{padding:25px 20px;min-height:245px}
-  .hero h1{font-size:32px}
-  .topbar{align-items:flex-start;flex-direction:column}
-  .search{width:100%}
-  .playlists{grid-template-columns:1fr}
-  .player{height:82px;padding:10px 12px;gap:10px}
-  .now-playing{width:38%}
-  .mini-cover{width:39px;height:39px}
-  .controls{gap:5px}
-  .control-buttons{gap:12px}
-  .progress-row{gap:5px}
-  .volume{display:none}
+ .sidebar{display:none}.main{margin:0;width:100%;padding:20px 15px}
+ .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .hero{padding:25px 20px}.hero h1{font-size:32px}
+ .topbar{align-items:flex-start;flex-direction:column}
+ .search{width:100%}.player{height:82px;padding:9px;gap:8px}
+ .now-playing{width:38%}.mini-cover{width:39px;height:39px}
+ .control-buttons{gap:12px}.progress-row{gap:5px}.volume{display:none}
 }
 </style>
 </head>
 <body>
-
 <div class="layout">
 <aside class="sidebar">
-  <div class="brand">
-    <div class="brand-icon">♫</div>
-    <div>
-      <div class="brand-name">ALMA</div>
-      <div class="brand-sub">DE ALAMBIQUE</div>
-    </div>
-  </div>
-
-  <div class="nav-label">MENU PRINCIPAL</div>
-  <nav class="nav">
-    <button class="active" data-view="inicio"><span class="nav-icon">⌂</span>Início</button>
-    <button data-view="explorar"><span class="nav-icon">⌕</span>Explorar</button>
-    <button data-view="playlists"><span class="nav-icon">▤</span>Playlists</button>
-    <button data-view="downloads"><span class="nav-icon">↓</span>Downloads</button>
-  </nav>
-
-  <div class="nav-label">SOBRE O PROJETO</div>
-  <nav class="nav">
-    <button data-view="sobre"><span class="nav-icon">ⓘ</span>Sobre a Alma</button>
-  </nav>
-  <div class="sidebar-note">
-    <strong style="color:white">Histórias que viram música.</strong><br><br>
-    Uma plataforma independente dedicada à música e à cultura da cachaça.
-  </div>
+ <div class="brand">
+  <div class="brand-icon">♫</div>
+  <div><div class="brand-name">ALMA</div><div class="brand-sub">DE ALAMBIQUE</div></div>
+ </div>
+ <div class="nav-label">MENU PRINCIPAL</div>
+ <nav class="nav">
+  <button class="active" data-view="inicio">⌂ &nbsp; Início</button>
+  <button data-view="explorar">⌕ &nbsp; Explorar</button>
+  <button data-view="playlists">▤ &nbsp; Playlists</button>
+  <button data-view="downloads">↓ &nbsp; Downloads</button>
+ </nav>
+ <div class="nav-label">SOBRE O PROJETO</div>
+ <nav class="nav"><button data-view="sobre">ⓘ &nbsp; Sobre a Alma</button></nav>
+ <div class="sidebar-note"><strong style="color:white">Histórias que viram música.</strong><br><br>Uma plataforma independente dedicada à música e à cultura da cachaça.</div>
 </aside>
 
 <main class="main">
-  <div class="topbar">
-    <div>
-      <div class="greeting">BEM-VINDO À ALMA DE ALAMBIQUE</div>
-      <h2 id="pageTitle">Descubra novas músicas</h2>
-    </div>
-    <input class="search" id="search" type="search" placeholder="⌕  Buscar músicas...">
-  </div>
-
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <div class="eyebrow">MÚSICA • CULTURA • IDENTIDADE</div>
-      <h1>Histórias que<br>viram música.</h1>
-      <p>Explore um universo musical inspirado na cachaça, nas pessoas, nas histórias e na cultura dos alambiques.</p>
-      <button class="primary" onclick="showView('explorar')">Explorar catálogo →</button>
-    </div>
-  </section>
-
-  <div id="content">
-    <div class="section-head">
-      <h2>Músicas em destaque</h2>
-      <span>CATÁLOGO ALMA DE ALAMBIQUE</span>
-    </div>
-    <div class="track-grid" id="trackGrid"></div>
-
-    <div class="section-head">
-      <h2>Explore por coleções</h2>
-      <span>DESCUBRA NOVOS SONS</span>
-    </div>
-    <div class="playlists">
-      <div class="playlist"><h3>🎸 Sons do Alambique</h3><p>Canções e histórias da cachaça</p></div>
-      <div class="playlist"><h3>🎙️ Ritmos brasileiros</h3><p>Diferentes estilos e interpretações</p></div>
-      <div class="playlist"><h3>🎧 Universo Alma</h3><p>Todo o catálogo musical</p></div>
-    </div>
-  </div>
+ <div class="topbar">
+  <div><div class="greeting">BEM-VINDO À ALMA DE ALAMBIQUE</div><h2 id="pageTitle">Descubra novas músicas</h2></div>
+  <input class="search" id="search" type="search" placeholder="⌕ Buscar músicas...">
+ </div>
+ <section class="hero" id="hero">
+  <div class="eyebrow">MÚSICA • CULTURA • IDENTIDADE</div>
+  <h1>Histórias que<br>viram música.</h1>
+  <p>Explore um universo musical inspirado na cachaça, nas pessoas, nas histórias e na cultura dos alambiques.</p>
+  <button class="primary" onclick="showView('explorar')">Explorar catálogo →</button>
+ </section>
+ <div id="content"></div>
 </main>
 </div>
 
 <div class="player">
-  <div class="now-playing">
-    <div class="mini-cover">♫</div>
-    <div style="min-width:0">
-      <strong id="currentTitle">Alma de Alambique</strong>
-      <small id="currentArtist">Escolha uma música</small>
-    </div>
+ <div class="now-playing">
+  <img class="mini-cover" id="miniCover" src="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg" alt="Capa">
+  <div style="min-width:0"><strong id="currentTitle">Alma de Alambique</strong><small id="currentArtist">Escolha uma música</small></div>
+ </div>
+ <div class="controls">
+  <div class="control-buttons">
+   <button onclick="previousTrack()" title="Anterior">|◀</button>
+   <button class="main-play" id="playButton" onclick="togglePlay()">▶</button>
+   <button onclick="nextTrack()" title="Próxima">▶|</button>
   </div>
-  <div class="controls">
-    <div class="control-buttons">
-      <button onclick="previousTrack()" title="Anterior">|◀</button>
-      <button class="main-play" id="playButton" onclick="togglePlay()">▶</button>
-      <button onclick="nextTrack()" title="Próxima">▶|</button>
-    </div>
-    <div class="progress-row">
-      <small id="elapsed">0:00</small>
-      <div class="progress" id="progress">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <small id="duration">0:00</small>
-    </div>
+  <div class="progress-row">
+   <small id="elapsed">0:00</small>
+   <div class="progress" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+   <small id="duration">0:00</small>
   </div>
-  <div class="volume">♫ <input type="range" min="0" max="1" step=".01" value=".8" id="volume"></div>
+ </div>
+ <div class="volume">♫ <input type="range" min="0" max="1" step=".01" value=".8" id="volume"></div>
 </div>
-
 <div class="toast" id="toast"></div>
-<audio id="audio"></audio>
+<audio id="audio" preload="metadata"></audio>
 
 <script>
-const tracks = [
-  {title:"Pode Chamar Como Quiser",style:"Samba / Música brasileira",symbol:"♫",cover:"cover-1",src:"",download:""},
-  {title:"O Segredo da Madeira",style:"Brazilian Folk Pop",symbol:"♬",cover:"cover-2",src:"",download:""},
-  {title:"Uma Dose de Blues",style:"Brazilian Blues",symbol:"♩",cover:"cover-3",src:"",download:""},
-  {title:"A Cachaça é por Precaução",style:"Sertanejo / Humor",symbol:"♪",cover:"cover-4",src:"",download:""},
-  {title:"Caipirinha, Meu Bem",style:"Samba",symbol:"♫",cover:"cover-5",src:"",download:""}
+const COVER="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg";
+const AUDIO="pode-chamar-como-quiser-320kbps.mp3";
+
+const lyrics=`[Verso 1]
+
+Lá no interior é pinga, na cidade é caninha
+Tem quem chame de branquinha, tem quem diga que é danada
+Tem quem peça uma dose, tem quem peça a saideira
+Quando a conversa esquenta, já vem outra da prateleira
+E vai longe a noite inteira
+
+[Pré-Refrão]
+
+É conversa que se estende
+É lembrança que aparece
+É uma cachaça atrás da outra
+Essa noite vai ser boa
+
+[Refrão]
+
+Pode chamar como quiser
+Pinga, caninha ou branquinha
+Cada canto chama de um jeito
+Mas cachaça é o nome dela!
+
+Pode chamar como quiser
+Deixa a viola tocar
+Quando a cachaça vira prosa
+Tem história pra contar
+
+[Verso 2]
+
+Tem nome que vem de longe, tem nome que o tempo guarda
+Tem palavra que atravessa geração após geração
+Tem mé, tem marvada, tem aguardente na conversa
+Cada canto tem seu jeito, cada história tem sua terra
+
+[Pré-Refrão]
+
+É conversa que se estende
+É lembrança que aparece
+É uma cachaça atrás da outra
+Essa noite vai ser boa
+
+[Refrão]
+
+Pode chamar como quiser
+Pinga, caninha ou branquinha
+Cada canto chama de um jeito
+Mas cachaça é o nome dela!
+
+Pode chamar como quiser
+Deixa a viola tocar
+Quando a cachaça vira prosa
+Tem história pra contar
+
+[Ponte]
+
+Puxa a viola, meu amigo
+Deixa a roda continuar
+Se a conversa tá gostosa
+Ninguém quer se despedir
+Tem lembrança
+Tem motivo pra brindar
+Quando a cachaça vira música
+Todo mundo quer cantar
+
+[Refrão Final — CORO]
+
+Pode chamar como quiser
+Pinga, caninha ou branquinha
+Cada canto chama de um jeito
+Mas cachaça é o nome dela!
+
+Pode chamar como quiser
+Deixa a viola tocar
+Quando a cachaça vira prosa
+Tem história pra contar
+
+[Outro]
+
+Pode chamar como quiser
+Se tem na garrafa
+Tem Alma de Alambique!`;
+
+const tracks=[
+ {title:"Pode Chamar Como Quiser",style:"Música brasileira",cover:COVER,src:AUDIO,available:true},
+ {title:"O Segredo da Madeira",style:"Brazilian Folk Pop",available:false},
+ {title:"Uma Dose de Blues",style:"Brazilian Blues",available:false},
+ {title:"A Cachaça é por Precaução",style:"Sertanejo / Humor",available:false},
+ {title:"Caipirinha, Meu Bem",style:"Samba",available:false}
 ];
 
-let currentIndex = -1;
-let currentView = "inicio";
-const audio = document.getElementById("audio");
+let currentIndex=-1;
+let currentView="inicio";
+const audio=document.getElementById("audio");
 
 function notify(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.style.display="block";
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.style.display="none",2800);
+ const el=document.getElementById("toast");
+ el.textContent=message;el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",3000);
 }
-function timeFormat(value){
-  if(!Number.isFinite(value))return "0:00";
-  return Math.floor(value/60)+":"+String(Math.floor(value%60)).padStart(2,"0");
+function fmt(v){
+ if(!Number.isFinite(v))return "0:00";
+ return Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
 }
 function renderTracks(list){
-  const grid=document.getElementById("trackGrid");
-  grid.innerHTML="";
-  if(!list.length){
-    grid.innerHTML='<div class="empty">Nenhuma música encontrada nesta seleção.</div>';
-    return;
-  }
-  list.forEach(track=>{
-    const index=tracks.indexOf(track);
-    const card=document.createElement("article");
-    card.className="track";
-    card.innerHTML=`
-      <div class="cover ${track.cover}">
-        <span class="cover-symbol">${track.symbol}</span>
-      </div>
-      <h3>${track.title}</h3>
-      <p>${track.style}</p>
-      <div class="track-actions">
-        <button class="play" aria-label="Ouvir ${track.title}" onclick="playTrack(${index})">▶</button>
-        <button class="download" ${track.download?"":"disabled"}
-          onclick="downloadTrack(${index})">↓ MP3</button>
-      </div>`;
-    grid.appendChild(card);
-  });
+ const grid=document.getElementById("trackGrid");
+ if(!grid)return;
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML='<p class="panel">Nenhuma música encontrada.</p>';return;}
+ list.forEach(track=>{
+  const index=tracks.indexOf(track);
+  const card=document.createElement("article");
+  card.className="track";
+  const cover=track.cover
+   ? `<img class="cover" src="${track.cover}" alt="Capa de ${track.title}">`
+   : `<div class="placeholder">♫</div>`;
+  card.innerHTML=`
+   ${cover}
+   <h3>${track.title}</h3><p>${track.style}</p>
+   <div class="track-actions">
+    <button class="play" onclick="playTrack(${index})" ${track.available?"":"disabled"}>▶</button>
+    ${track.available
+      ? `<button class="small-btn" onclick="showLyrics()">Ver letra</button><a class="small-btn" href="${track.src}" download>↓ MP3</a>`
+      : `<button class="small-btn" disabled>Em breve</button>`}
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+function renderHome(){
+ document.getElementById("content").innerHTML=`
+ <div class="section-head"><h2>Músicas em destaque</h2><span>CATÁLOGO ALMA DE ALAMBIQUE</span></div>
+ <div class="track-grid" id="trackGrid"></div>
+ <div class="section-head"><h2>Explore por coleções</h2></div>
+ <div class="track-grid">
+  <div class="panel">🎸 <strong>Sons do Alambique</strong><p>Canções e histórias da cachaça</p></div>
+  <div class="panel">🎙️ <strong>Ritmos brasileiros</strong><p>Diferentes estilos musicais</p></div>
+  <div class="panel">🎧 <strong>Universo Alma</strong><p>Todo o catálogo musical</p></div>
+ </div>`;
+ renderTracks(tracks);
+}
+function showLyrics(){
+ document.getElementById("content").innerHTML=`
+ <div class="panel">
+  <button class="secondary" onclick="showView('inicio')">← Voltar ao catálogo</button>
+  <h2>Pode Chamar Como Quiser</h2>
+  <p style="color:var(--muted)">Alma de Alambique</p>
+  <div class="lyrics"></div>
+  <div class="panel license">
+   <strong style="color:white">Licença gratuita de utilização</strong><br>
+   Download gratuito para uso pessoal e como trilha sonora de publicações orgânicas em redes sociais, incluindo Instagram, Facebook, TikTok e YouTube. É necessário dar crédito à Alma de Alambique.
+   <br><br>Não é permitido revender, redistribuir isoladamente ou reivindicar autoria da gravação. Anúncios pagos e campanhas publicitárias exigem autorização específica.
+   <br><br><a href="${AUDIO}" download style="color:#a99aff">↓ Baixar MP3 320 kbps</a>
+  </div>
+ </div>`;
+ document.querySelector(".lyrics").textContent=lyrics;
 }
 function showView(view){
-  currentView=view;
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.toggle("active",b.dataset.view===view);
-  });
-  document.getElementById("hero").style.display=view==="inicio"?"block":"none";
-  const titles={
-    inicio:"Descubra novas músicas",
-    explorar:"Explore nosso catálogo",
-    playlists:"Playlists e coleções",
-    downloads:"Downloads disponíveis",
-    sobre:"Sobre a Alma de Alambique"
-  };
-  document.getElementById("pageTitle").textContent=titles[view]||titles.inicio;
-  document.getElementById("search").value="";
-  if(view==="playlists"){
-    document.getElementById("content").innerHTML=`
-      <div class="section-head"><h2>Playlists e coleções</h2></div>
-      <div class="playlists">
-      <div class="playlist"><h3>🎸 Sons do Alambique</h3><p>Canções e histórias da cachaça</p></div>
-      <div class="playlist"><h3>🎙️ Ritmos brasileiros</h3><p>Diferentes estilos e interpretações</p></div>
-      <div class="playlist"><h3>🎧 Universo Alma</h3><p>Todo o catálogo musical</p></div>
-      </div>`;
-  }else if(view==="sobre"){
-    document.getElementById("content").innerHTML=`
-      <div class="empty">
-      <h2 style="color:white">Alma de Alambique</h2>
-      <p>Histórias que viram música.</p>
-      Uma plataforma musical independente dedicada à cultura da cachaça,
-      às histórias dos produtores, aos alambiques, aos ritmos e às tradições.
-      </div>`;
-  }else{
-    document.getElementById("content").innerHTML=`
-      <div class="section-head"><h2>${view==="downloads"?"Músicas liberadas para download":"Catálogo musical"}</h2></div>
-      <div class="track-grid" id="trackGrid"></div>`;
-    if(view==="downloads"){
-      renderTracks(tracks.filter(t=>t.download));
-      if(!tracks.some(t=>t.download)){
-        document.getElementById("trackGrid").innerHTML=
-          '<div class="empty">Os downloads estarão disponíveis assim que as faixas autorizadas forem cadastradas.</div>';
-      }
-    }else{
-      renderTracks(tracks);
-    }
-  }
+ currentView=view;
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ document.getElementById("hero").style.display=view==="inicio"?"block":"none";
+ document.getElementById("search").value="";
+ const titles={inicio:"Descubra novas músicas",explorar:"Explore nosso catálogo",playlists:"Playlists e coleções",downloads:"Downloads disponíveis",sobre:"Sobre a Alma de Alambique"};
+ document.getElementById("pageTitle").textContent=titles[view];
+ if(view==="inicio"){renderHome();return;}
+ if(view==="sobre"){
+  document.getElementById("content").innerHTML=`<div class="panel"><h2>Alma de Alambique</h2><p>Histórias que viram música.</p><p>Uma plataforma musical independente dedicada à música e à cultura da cachaça.</p></div>`;
+  return;
+ }
+ if(view==="playlists"){
+  document.getElementById("content").innerHTML=`<div class="panel"><h2>Playlists e coleções</h2><p>Sons do Alambique • Ritmos brasileiros • Universo Alma</p></div>`;
+  return;
+ }
+ document.getElementById("content").innerHTML=`<div class="section-head"><h2>${view==="downloads"?"Músicas liberadas para download":"Catálogo musical"}</h2></div><div class="track-grid" id="trackGrid"></div>`;
+ renderTracks(view==="downloads"?tracks.filter(t=>t.available):tracks);
 }
 function playTrack(index){
-  const track=tracks[index];
-  if(!track.src){
-    currentIndex=index;
-    document.getElementById("currentTitle").textContent=track.title;
-    document.getElementById("currentArtist").textContent="Alma de Alambique";
-    notify("Esta música será liberada para reprodução quando conectarmos o MP3.");
-    return;
-  }
-  currentIndex=index;
-  audio.src=track.src;
-  audio.play().then(()=>{
-    document.getElementById("currentTitle").textContent=track.title;
-    document.getElementById("currentArtist").textContent="Alma de Alambique";
-    document.getElementById("playButton").textContent="Ⅱ";
-  }).catch(()=>notify("Não foi possível reproduzir esta faixa."));
+ const track=tracks[index];
+ if(!track.available){notify("Esta música ainda não foi disponibilizada.");return;}
+ currentIndex=index;
+ audio.src=track.src;
+ document.getElementById("currentTitle").textContent=track.title;
+ document.getElementById("currentArtist").textContent="Alma de Alambique";
+ document.getElementById("miniCover").src=track.cover;
+ audio.play().catch(()=>notify("Não foi possível reproduzir o áudio."));
 }
 function togglePlay(){
-  if(currentIndex<0){
-    notify("Escolha uma música do catálogo.");
-    return;
-  }
-  if(!audio.src){
-    notify("Os arquivos MP3 serão conectados na próxima etapa.");
-    return;
-  }
-  if(audio.paused)audio.play();
-  else audio.pause();
+ if(currentIndex<0){playTrack(0);return;}
+ if(audio.paused)audio.play().catch(()=>notify("Erro ao reproduzir."));
+ else audio.pause();
 }
 function nextTrack(){
-  if(currentIndex<0){notify("Escolha uma música primeiro.");return;}
-  playTrack((currentIndex+1)%tracks.length);
+ if(currentIndex<0){playTrack(0);return;}
+ const next=tracks.findIndex((t,i)=>i>currentIndex&&t.available);
+ if(next>=0)playTrack(next);else notify("Não há outra faixa disponível.");
 }
 function previousTrack(){
-  if(currentIndex<0){notify("Escolha uma música primeiro.");return;}
-  playTrack((currentIndex-1+tracks.length)%tracks.length);
+ if(currentIndex<0){playTrack(0);return;}
+ if(audio.currentTime>3){audio.currentTime=0;return;}
+ const previous=tracks.findLastIndex((t,i)=>i<currentIndex&&t.available);
+ if(previous>=0)playTrack(previous);else audio.currentTime=0;
 }
-function downloadTrack(index){
-  const url=tracks[index].download;
-  if(!url){notify("Download ainda não disponível.");return;}
-  const link=document.createElement("a");
-  link.href=url;
-  link.download="";
-  link.click();
-}
-document.querySelectorAll(".nav button").forEach(button=>{
-  button.addEventListener("click",()=>showView(button.dataset.view));
-});
-document.getElementById("search").addEventListener("input",event=>{
-  const term=event.target.value.toLocaleLowerCase("pt-BR");
-  const filtered=tracks.filter(t=>
-    (t.title+" "+t.style).toLocaleLowerCase("pt-BR").includes(term));
-  if(currentView==="playlists"||currentView==="sobre")showView("explorar");
-  renderTracks(currentView==="downloads"?filtered.filter(t=>t.download):filtered);
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.getElementById("search").addEventListener("input",e=>{
+ const term=e.target.value.toLocaleLowerCase("pt-BR");
+ if(currentView==="sobre"||currentView==="playlists")showView("explorar");
+ renderTracks(tracks.filter(t=>(t.title+" "+t.style).toLocaleLowerCase("pt-BR").includes(term)));
 });
 audio.addEventListener("timeupdate",()=>{
-  document.getElementById("elapsed").textContent=timeFormat(audio.currentTime);
-  document.getElementById("duration").textContent=timeFormat(audio.duration);
-  document.getElementById("progressFill").style.width=
-    audio.duration?(audio.currentTime/audio.duration*100)+"%":"0%";
+ document.getElementById("elapsed").textContent=fmt(audio.currentTime);
+ document.getElementById("duration").textContent=fmt(audio.duration);
+ document.getElementById("progressFill").style.width=audio.duration?(audio.currentTime/audio.duration*100)+"%":"0%";
 });
 audio.addEventListener("play",()=>document.getElementById("playButton").textContent="Ⅱ");
 audio.addEventListener("pause",()=>document.getElementById("playButton").textContent="▶");
 audio.addEventListener("ended",nextTrack);
-document.getElementById("volume").addEventListener("input",e=>audio.volume=e.target.value);
+document.getElementById("volume").addEventListener("input",e=>audio.volume=Number(e.target.value));
 document.getElementById("progress").addEventListener("click",e=>{
-  if(!audio.duration)return;
-  const rect=e.currentTarget.getBoundingClientRect();
-  audio.currentTime=((e.clientX-rect.left)/rect.width)*audio.duration;
+ if(!audio.duration)return;
+ const r=e.currentTarget.getBoundingClientRect();
+ audio.currentTime=(e.clientX-r.left)/r.width*audio.duration;
 });
 audio.volume=.8;
-renderTracks(tracks);
+renderHome();
 </script>
 </body>
 </html>
