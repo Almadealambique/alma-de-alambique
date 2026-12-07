@@ -154,14 +154,26 @@ filter:none;
  border-radius:30px;font-size:12px;display:none;z-index:20
 }
 .footer-note{font-size:10px;color:var(--muted);margin-top:35px}
+ .mobile-menu-btn{
+display:none;
+}
 @media(max-width:950px){.track-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
- .sidebar{display:none}
+ .sidebar{
+display:block;
+transform:translateX(-100%);
+transition:transform .25s ease;
+z-index:30;
+box-shadow:5px 0 25px rgba(0,0,0,.4);
+}
+.sidebar.mobile-open{
+transform:translateX(0);
+}
  .main{margin:0;width:100%;padding:20px 15px}
  .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .hero{padding:25px 20px}
  .hero h1{font-size:32px}
- .topbar{align-items:flex-start;flex-direction:column}
+ .topbar{align-items:center;flex-direction:row;gap:12px}
  .search{width:100%}
  .player{height:82px;padding:9px;gap:8px}
  .now-playing{width:38%}
@@ -169,6 +181,22 @@ filter:none;
  .control-buttons{gap:12px}
  .progress-row{gap:5px}
  .volume{display:none}
+.mobile-menu-btn{
+display:block;
+background:#171b2b;
+color:white;
+border:1px solid #34394d;
+border-radius:9px;
+padding:9px 13px;
+font-size:22px;
+cursor:pointer;
+}
+.topbar{
+flex-direction:row;
+align-items:center;
+}
+.topbar > div:first-child{
+flex:1;
 }
 </style>
 </head>
@@ -209,6 +237,9 @@ filter:none;
 
 <main class="main">
  <div class="topbar">
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+  ☰
+</button>
   <div>
    <div class="greeting">BEM-VINDO À ALMA DE ALAMBIQUE</div>
    <h2 id="pageTitle">Descubra novas músicas</h2>
@@ -893,7 +924,17 @@ document.getElementById("progress").addEventListener("click",event=>{
 /* =========================================
    INICIALIZAÇÃO
 ========================================= */
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const sidebar = document.querySelector(".sidebar");
 
+mobileMenuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("mobile-open");
+});
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    sidebar.classList.remove("mobile-open");
+  });
+});
 audio.volume = .8;
 renderHome();
 updateDownloadCounts();
