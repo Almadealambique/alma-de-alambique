@@ -10,19 +10,12 @@
 
 <style>
 :root{
- --bg:#0b0d16;
- --panel:#121522;
- --card:#171b2b;
- --purple:#8875ff;
- --cyan:#38d9ed;
- --text:#f4f4fa;
- --muted:#9298ad;
+ --bg:#0b0d16;--panel:#121522;--card:#171b2b;
+ --purple:#8875ff;--cyan:#38d9ed;
+ --text:#f4f4fa;--muted:#9298ad;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh;padding-bottom:100px}
@@ -33,9 +26,8 @@ button{cursor:pointer}
 }
 .brand{display:flex;align-items:center;gap:11px;margin-bottom:42px}
 .brand-icon{
- width:43px;height:43px;border-radius:13px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#7664ee,#27cce8);
+ width:43px;height:43px;border-radius:13px;display:grid;
+ place-items:center;background:linear-gradient(135deg,#7664ee,#27cce8);
  font-size:23px
 }
 .brand-name{font-weight:800;letter-spacing:1px}
@@ -82,9 +74,7 @@ button{cursor:pointer}
 }
 .section-head h2{font-size:19px;margin:0}
 .section-head span{font-size:10px;color:var(--muted)}
-.track-grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px
-}
+.track-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .track{
  background:var(--card);border:1px solid #24283b;
  border-radius:14px;padding:12px;min-width:0
@@ -92,11 +82,6 @@ button{cursor:pointer}
 .cover{
  width:100%;aspect-ratio:1;border-radius:10px;
  object-fit:cover;display:block;margin-bottom:13px
-}
-.placeholder{
- aspect-ratio:1;border-radius:10px;display:grid;place-items:center;
- background:linear-gradient(135deg,#29215a,#8054a9,#38bde0);
- font-size:45px;margin-bottom:13px
 }
 .track h3{font-size:13px;margin:5px 0;line-height:1.4}
 .track p{font-size:11px;color:var(--muted);margin:5px 0}
@@ -110,13 +95,11 @@ button{cursor:pointer}
  border-radius:20px;padding:8px 10px;font-size:10px;
  text-decoration:none;display:inline-flex;align-items:center
 }
-.small-btn:disabled{opacity:.4;cursor:not-allowed}
 .download-stat{
  display:flex;align-items:center;gap:6px;
  margin-top:11px;font-size:11px;color:#a99aff
 }
 .download-stat strong{color:#d9d3ff;font-size:12px}
-.download-stat .loading{color:var(--muted)}
 .panel{
  background:#151a2a;border:1px solid #292e45;
  border-radius:15px;padding:22px;margin-top:22px;line-height:1.7
@@ -159,9 +142,7 @@ button{cursor:pointer}
  border-radius:30px;font-size:12px;display:none;z-index:20
 }
 .footer-note{font-size:10px;color:var(--muted);margin-top:35px}
-@media(max-width:950px){
- .track-grid{grid-template-columns:repeat(3,1fr)}
-}
+@media(max-width:950px){.track-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
  .sidebar{display:none}
  .main{margin:0;width:100%;padding:20px 15px}
@@ -242,8 +223,7 @@ button{cursor:pointer}
 
 <div class="player">
  <div class="now-playing">
-  <img class="mini-cover"
-   id="miniCover"
+  <img class="mini-cover" id="miniCover"
    src="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg"
    alt="Capa da música">
   <div style="min-width:0">
@@ -277,23 +257,25 @@ button{cursor:pointer}
 
 <script>
 /* =========================================
-   CONFIGURAÇÃO DO GITHUB
+   CONFIGURAÇÃO DOS RELEASES DO GITHUB
 ========================================= */
 
-const GITHUB_API =
- "https://api.github.com/repos/Almadealambique/alma-de-alambique/releases/tags/v1.0.0-pode-chamar-como-quiser";
-
-const RELEASE_AUDIO =
- "https://github.com/Almadealambique/alma-de-alambique/releases/download/v1.0.0-pode-chamar-como-quiser/pode-chamar-como-quiser-320kbps.mp3";
-
-const COVER = "Alma_de_Alambique_Pode_Chamar_1400x1400.jpg";
-const AUDIO_FILE = "pode-chamar-como-quiser-320kbps.mp3";
+const RELEASES = {
+ podeChamar: {
+  api: "https://api.github.com/repos/Almadealambique/alma-de-alambique/releases/tags/v1.0.0-pode-chamar-como-quiser",
+  audio: "https://github.com/Almadealambique/alma-de-alambique/releases/download/v1.0.0-pode-chamar-como-quiser/pode-chamar-como-quiser-320kbps.mp3"
+ },
+ segredoMadeira: {
+  api: "https://api.github.com/repos/Almadealambique/alma-de-alambique/releases/tags/v1.0.0-o-segredo-da-madeira",
+  audio: "https://github.com/Almadealambique/alma-de-alambique/releases/download/v1.0.0-o-segredo-da-madeira/o-segredo-da-madeira-320kbps.mp3"
+ }
+};
 
 /* =========================================
-   LETRA
+   LETRA: PODE CHAMAR COMO QUISER
 ========================================= */
 
-const lyrics = `[Verso 1]
+const lyricsPodeChamar = `[Verso 1]
 
 Lá no interior é pinga, na cidade é caninha
 Tem quem chame de branquinha, tem quem diga que é danada
@@ -376,39 +358,99 @@ Se tem na garrafa
 Tem Alma de Alambique!`;
 
 /* =========================================
-   CATÁLOGO
+   LETRA OFICIAL: O SEGREDO DA MADEIRA
+   Transcrição integral do documento enviado
+========================================= */
+
+const lyricsSegredoMadeira = `O Segredo da Madeira
+
+Depois que deixa o alambique
+Uma nova etapa vai começar
+É no encontro com a madeira
+Que outros sabores vão chegar
+
+Tem barril que guarda aromas
+Tem madeira que dá cor
+Cada escolha abre caminhos
+Cada uma tem seu sabor
+
+É carvalho, é amburana
+É bálsamo e jequitibá
+Amendoim e também ipê
+Tantas madeiras pra explorar!
+
+Cada uma tem seu encanto
+Seu aroma e seu sabor
+Tantas formas de envelhecer
+Tantas experiências de valor!
+
+Muda a madeira, muda o sabor
+Cada barril tem seu valor!
+Muda o aroma, muda a cor
+Cada escolha, uma nova experiência!
+
+Tem madeira que perfuma
+Tem madeira que dá cor
+Umas trazem mais presença
+Outras mostram seu valor
+
+Uma viagem de aromas
+Tantas formas de apreciar
+Cada cachaça envelhecida
+Tem um mundo pra revelar
+
+É carvalho, é amburana
+É bálsamo e jequitibá
+Amendoim e também ipê
+Tantas madeiras pra explorar!
+
+Muda a madeira, muda o sabor
+Cada barril tem seu valor!
+Muda o aroma, muda a cor
+Cada escolha, uma nova experiência!
+
+Não é só o tempo que conta
+Nem somente o barril
+É a madeira escolhida
+É a riqueza do Brasil!
+
+Muda a madeira, muda o sabor
+Cada barril tem seu valor!
+Muda o aroma, muda a cor
+Cada escolha, uma nova experiência!
+
+São tantas madeiras
+São tantos sabores...
+Alma de Alambique!`;
+
+/* =========================================
+   CATÁLOGO: SOMENTE DUAS MÚSICAS
 ========================================= */
 
 const tracks = [
  {
   title:"Pode Chamar Como Quiser",
   style:"Música brasileira",
-  cover:COVER,
-  src:AUDIO_FILE,
-  download:RELEASE_AUDIO,
+  cover:"Alma_de_Alambique_Pode_Chamar_1400x1400.jpg",
+  src:RELEASES.podeChamar.audio,
+  download:RELEASES.podeChamar.audio,
+  releaseApi:RELEASES.podeChamar.api,
   available:true,
   assetName:"pode-chamar-como-quiser-320kbps.mp3",
+  lyrics:lyricsPodeChamar,
   downloads:null
  },
  {
   title:"O Segredo da Madeira",
   style:"Brazilian Folk Pop",
-  available:false
- },
- {
-  title:"Uma Dose de Blues",
-  style:"Brazilian Blues",
-  available:false
- },
- {
-  title:"A Cachaça é por Precaução",
-  style:"Sertanejo / Humor",
-  available:false
- },
- {
-  title:"Caipirinha, Meu Bem",
-  style:"Samba",
-  available:false
+  cover:"o-segredo-da-madeira-capa.webp",
+  src:RELEASES.segredoMadeira.audio,
+  download:RELEASES.segredoMadeira.audio,
+  releaseApi:RELEASES.segredoMadeira.api,
+  available:true,
+  assetName:"o-segredo-da-madeira-320kbps.mp3",
+  lyrics:lyricsSegredoMadeira,
+  downloads:null
  }
 ];
 
@@ -418,31 +460,23 @@ const tracks = [
 
 async function updateDownloadCounts(){
  try{
-  const response = await fetch(GITHUB_API,{
-   method:"GET",
-   headers:{
-    "Accept":"application/vnd.github+json"
-   },
-   cache:"no-store"
-  });
+  await Promise.all(tracks.map(async track=>{
+   const response = await fetch(track.releaseApi,{
+    method:"GET",
+    headers:{"Accept":"application/vnd.github+json"},
+    cache:"no-store"
+   });
 
-  if(!response.ok){
-   throw new Error("Não foi possível consultar o GitHub");
-  }
+   if(!response.ok) throw new Error("Falha ao consultar o Release");
 
-  const release = await response.json();
+   const release = await response.json();
+   const asset = release.assets.find(item=>item.name===track.assetName);
 
-  release.assets.forEach(asset=>{
-   const track = tracks.find(item=>
-    item.available && item.assetName===asset.name
-   );
-
-   if(track){
-    track.downloads = asset.download_count;
-   }
-  });
+   if(asset) track.downloads = asset.download_count;
+  }));
 
   renderCurrentTracks();
+  updateLyricsCounter();
 
  }catch(error){
   console.warn("Contador temporariamente indisponível:",error);
@@ -450,7 +484,7 @@ async function updateDownloadCounts(){
 }
 
 /* =========================================
-   NOTIFICAÇÕES
+   NOTIFICAÇÕES E FORMATAÇÃO
 ========================================= */
 
 function notify(message){
@@ -459,7 +493,6 @@ function notify(message){
  el.style.display = "block";
 
  clearTimeout(window.toastTimer);
-
  window.toastTimer = setTimeout(()=>{
   el.style.display = "none";
  },3000);
@@ -467,7 +500,6 @@ function notify(message){
 
 function fmt(value){
  if(!Number.isFinite(value)) return "0:00";
-
  return Math.floor(value/60) + ":" +
   String(Math.floor(value%60)).padStart(2,"0");
 }
@@ -478,16 +510,11 @@ function fmt(value){
 
 let currentIndex = -1;
 let currentView = "inicio";
-
 const audio = document.getElementById("audio");
 
 function playTrack(index){
  const track = tracks[index];
-
- if(!track.available){
-  notify("Esta música ainda não foi disponibilizada.");
-  return;
- }
+ if(!track || !track.available) return;
 
  currentIndex = index;
  audio.src = track.src;
@@ -524,11 +551,8 @@ function nextTrack(){
   index > currentIndex && track.available
  );
 
- if(next >= 0){
-  playTrack(next);
- }else{
-  notify("Não há outra faixa disponível.");
- }
+ if(next >= 0) playTrack(next);
+ else notify("Não há outra faixa disponível.");
 }
 
 function previousTrack(){
@@ -546,11 +570,8 @@ function previousTrack(){
   index < currentIndex && track.available
  );
 
- if(previous >= 0){
-  playTrack(previous);
- }else{
-  audio.currentTime = 0;
- }
+ if(previous >= 0) playTrack(previous);
+ else audio.currentTime = 0;
 }
 
 /* =========================================
@@ -573,50 +594,18 @@ function renderTracks(list){
   const card = document.createElement("article");
   card.className = "track";
 
-  const cover = track.cover
-   ? `<img class="cover" src="${track.cover}" alt="Capa de ${track.title}">`
-   : `<div class="placeholder">♫</div>`;
-
-  let downloadStat = "";
-
-  if(track.available){
-   if(track.downloads === null){
-    downloadStat = `
-     <div class="download-stat">
-      <span>↓</span>
-      <span class="loading">Consultando downloads...</span>
-     </div>`;
-   }else{
-    downloadStat = `
-     <div class="download-stat">
-      <span>↓</span>
-      <strong>${track.downloads.toLocaleString("pt-BR")}</strong>
-      <span>downloads</span>
-     </div>`;
-   }
-  }
+  const downloadStat = track.downloads === null
+   ? `<div class="download-stat">↓ <span>Consultando downloads...</span></div>`
+   : `<div class="download-stat">↓ <strong>${track.downloads.toLocaleString("pt-BR")}</strong> downloads</div>`;
 
   card.innerHTML = `
-   ${cover}
+   <img class="cover" src="${track.cover}" alt="Capa de ${track.title}">
    <h3>${track.title}</h3>
    <p>${track.style}</p>
    <div class="track-actions">
-    <button class="play"
-     onclick="playTrack(${index})"
-     ${track.available ? "" : "disabled"}>
-     ▶
-    </button>
-
-    ${
-     track.available
-      ? `
-       <button class="small-btn" onclick="showLyrics()">Ver letra</button>
-       <a class="small-btn" href="${track.download}" download>
-        ↓ MP3
-       </a>
-      `
-      : `<button class="small-btn" disabled>Em breve</button>`
-    }
+    <button class="play" onclick="playTrack(${index})">▶</button>
+    <button class="small-btn" onclick="showLyrics(${index})">Ver letra</button>
+    <a class="small-btn" href="${track.download}" download>↓ MP3</a>
    </div>
    ${downloadStat}
   `;
@@ -629,18 +618,11 @@ function renderCurrentTracks(){
  const grid = document.getElementById("trackGrid");
  if(!grid) return;
 
- if(currentView === "downloads"){
-  renderTracks(tracks.filter(track=>track.available));
- }else if(currentView === "inicio" || currentView === "explorar"){
-  const search = document.getElementById("search").value
-   .toLocaleLowerCase("pt-BR");
+ const search = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
 
-  renderTracks(tracks.filter(track=>
-   (track.title+" "+track.style)
-    .toLocaleLowerCase("pt-BR")
-    .includes(search)
-  ));
- }
+ renderTracks(tracks.filter(track=>
+  (track.title+" "+track.style).toLocaleLowerCase("pt-BR").includes(search)
+ ));
 }
 
 /* =========================================
@@ -680,29 +662,28 @@ function renderHome(){
 }
 
 /* =========================================
-   LETRA E LICENÇA
+   PÁGINA INDIVIDUAL: LETRA E LICENÇA
 ========================================= */
 
-function showLyrics(){
- document.getElementById("hero").style.display = "none";
+function showLyrics(trackIndex=0){
+ const track = tracks[trackIndex];
+ if(!track) return;
 
- document.getElementById("pageTitle").textContent =
-  "Pode Chamar Como Quiser";
+ document.getElementById("hero").style.display = "none";
+ document.getElementById("pageTitle").textContent = track.title;
 
  document.getElementById("content").innerHTML = `
   <div class="panel">
-
    <button class="secondary" onclick="showView('inicio')">
     ← Voltar ao catálogo
    </button>
 
-   <h2>Pode Chamar Como Quiser</h2>
-
+   <h2>${track.title}</h2>
    <p style="color:var(--muted)">Alma de Alambique</p>
 
    <div class="track-actions">
-    <button class="play" onclick="playTrack(0)">▶</button>
-    <a class="small-btn" href="${RELEASE_AUDIO}" download>
+    <button class="play" onclick="playTrack(${trackIndex})">▶</button>
+    <a class="small-btn" href="${track.download}" download>
      ↓ Baixar MP3 320 kbps
     </a>
    </div>
@@ -741,10 +722,8 @@ function showLyrics(){
     <br><br>
 
     <strong>Download gratuito:</strong>
-
     <br>
-
-    <a href="${RELEASE_AUDIO}" download
+    <a href="${track.download}" download
      style="color:#a99aff;font-weight:bold">
      ↓ Baixar música em MP3 320 kbps
     </a>
@@ -752,7 +731,7 @@ function showLyrics(){
   </div>
  `;
 
- document.getElementById("lyricsText").textContent = lyrics;
+ document.getElementById("lyricsText").textContent = track.lyrics;
  updateLyricsCounter();
 }
 
@@ -760,11 +739,18 @@ function updateLyricsCounter(){
  const el = document.getElementById("lyricsDownloads");
  if(!el) return;
 
- const count = tracks[0].downloads;
+ const track = tracks.find(item=>
+  item.title===document.getElementById("pageTitle").textContent
+ );
 
- el.textContent = count === null
-  ? "↓ Contador temporariamente indisponível"
-  : "↓ " + count.toLocaleString("pt-BR") + " downloads registrados";
+ if(!track || track.downloads===null){
+  el.textContent = "↓ Contador temporariamente indisponível";
+  return;
+ }
+
+ el.textContent = "↓ " +
+  track.downloads.toLocaleString("pt-BR") +
+  " downloads registrados";
 }
 
 /* =========================================
@@ -831,11 +817,7 @@ function showView(view){
   <div class="track-grid" id="trackGrid"></div>
  `;
 
- renderTracks(
-  view === "downloads"
-   ? tracks.filter(track=>track.available)
-   : tracks
- );
+ renderTracks(tracks);
 }
 
 document.querySelectorAll(".nav button").forEach(button=>{
@@ -848,21 +830,17 @@ document.querySelectorAll(".nav button").forEach(button=>{
    PESQUISA
 ========================================= */
 
-document.getElementById("search").addEventListener("input",event=>{
- const term = event.target.value.toLocaleLowerCase("pt-BR");
+document.getElementById("search").addEventListener("input",()=>{
+ const term = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
 
- if(currentView === "sobre" || currentView === "playlists"){
+ if(currentView==="sobre" || currentView==="playlists"){
   showView("explorar");
   document.getElementById("search").value = term;
  }
 
- renderTracks(
-  tracks.filter(track=>
-   (track.title+" "+track.style)
-    .toLocaleLowerCase("pt-BR")
-    .includes(term)
-  )
- );
+ renderTracks(tracks.filter(track=>
+  (track.title+" "+track.style).toLocaleLowerCase("pt-BR").includes(term)
+ ));
 });
 
 /* =========================================
@@ -870,16 +848,11 @@ document.getElementById("search").addEventListener("input",event=>{
 ========================================= */
 
 audio.addEventListener("timeupdate",()=>{
- document.getElementById("elapsed").textContent =
-  fmt(audio.currentTime);
-
- document.getElementById("duration").textContent =
-  fmt(audio.duration);
+ document.getElementById("elapsed").textContent = fmt(audio.currentTime);
+ document.getElementById("duration").textContent = fmt(audio.duration);
 
  document.getElementById("progressFill").style.width =
-  audio.duration
-   ? (audio.currentTime/audio.duration*100)+"%"
-   : "0%";
+  audio.duration ? (audio.currentTime/audio.duration*100)+"%" : "0%";
 });
 
 audio.addEventListener("play",()=>{
@@ -900,9 +873,7 @@ document.getElementById("progress").addEventListener("click",event=>{
  if(!audio.duration) return;
 
  const rect = event.currentTarget.getBoundingClientRect();
-
- audio.currentTime =
-  (event.clientX-rect.left)/rect.width*audio.duration;
+ audio.currentTime = (event.clientX-rect.left)/rect.width*audio.duration;
 });
 
 /* =========================================
@@ -911,12 +882,9 @@ document.getElementById("progress").addEventListener("click",event=>{
 
 audio.volume = .8;
 renderHome();
-
-/* Consulta o contador ao abrir o portal */
 updateDownloadCounts();
-
-/* Atualiza o contador a cada cinco minutos */
 setInterval(updateDownloadCounts,300000);
+
 </script>
 </body>
 </html>
