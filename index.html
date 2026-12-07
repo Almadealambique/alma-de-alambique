@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d16">
-<meta name="description" content="Alma de Alambique — histórias que viram música. Explore e baixe músicas inspiradas na cachaça e na cultura dos alambiques.">
-<title>Alma de Alambique | Music Platform</title>
+<meta name="description" content="Alma de Alambique — histórias que viram música.">
+<title>Alma de Alambique | Músicas para Todos</title>
 
 <style>
 :root{
@@ -111,6 +111,12 @@ button{cursor:pointer}
  text-decoration:none;display:inline-flex;align-items:center
 }
 .small-btn:disabled{opacity:.4;cursor:not-allowed}
+.download-stat{
+ display:flex;align-items:center;gap:6px;
+ margin-top:11px;font-size:11px;color:#a99aff
+}
+.download-stat strong{color:#d9d3ff;font-size:12px}
+.download-stat .loading{color:var(--muted)}
 .panel{
  background:#151a2a;border:1px solid #292e45;
  border-radius:15px;padding:22px;margin-top:22px;line-height:1.7
@@ -271,21 +277,20 @@ button{cursor:pointer}
 
 <script>
 /* =========================================
-   ARQUIVOS DA PLATAFORMA
+   CONFIGURAÇÃO DO GITHUB
 ========================================= */
 
-const COVER = "Alma_de_Alambique_Pode_Chamar_1400x1400.jpg";
+const GITHUB_API =
+ "https://api.github.com/repos/Almadealambique/alma-de-alambique/releases/tags/v1.0.0-pode-chamar-como-quiser";
 
-/* Áudio utilizado pelo player */
-const AUDIO = "pode-chamar-como-quiser-320kbps.mp3";
-
-/* Download oficial pelo GitHub Releases.
-   O GitHub contabiliza os downloads deste ativo. */
 const RELEASE_AUDIO =
  "https://github.com/Almadealambique/alma-de-alambique/releases/download/v1.0.0-pode-chamar-como-quiser/pode-chamar-como-quiser-320kbps.mp3";
 
+const COVER = "Alma_de_Alambique_Pode_Chamar_1400x1400.jpg";
+const AUDIO_FILE = "pode-chamar-como-quiser-320kbps.mp3";
+
 /* =========================================
-   LETRA OFICIAL
+   LETRA
 ========================================= */
 
 const lyrics = `[Verso 1]
@@ -371,7 +376,7 @@ Se tem na garrafa
 Tem Alma de Alambique!`;
 
 /* =========================================
-   CATÁLOGO MUSICAL
+   CATÁLOGO
 ========================================= */
 
 const tracks = [
@@ -379,9 +384,11 @@ const tracks = [
   title:"Pode Chamar Como Quiser",
   style:"Música brasileira",
   cover:COVER,
-  src:AUDIO,
+  src:AUDIO_FILE,
   download:RELEASE_AUDIO,
-  available:true
+  available:true,
+  assetName:"pode-chamar-como-quiser-320kbps.mp3",
+  downloads:null
  },
  {
   title:"O Segredo da Madeira",
@@ -406,13 +413,45 @@ const tracks = [
 ];
 
 /* =========================================
-   CONTROLES DO PLAYER
+   CONTADOR AUTOMÁTICO DE DOWNLOADS
 ========================================= */
 
-let currentIndex = -1;
-let currentView = "inicio";
+async function updateDownloadCounts(){
+ try{
+  const response = await fetch(GITHUB_API,{
+   method:"GET",
+   headers:{
+    "Accept":"application/vnd.github+json"
+   },
+   cache:"no-store"
+  });
 
-const audio = document.getElementById("audio");
+  if(!response.ok){
+   throw new Error("Não foi possível consultar o GitHub");
+  }
+
+  const release = await response.json();
+
+  release.assets.forEach(asset=>{
+   const track = tracks.find(item=>
+    item.available && item.assetName===asset.name
+   );
+
+   if(track){
+    track.downloads = asset.download_count;
+   }
+  });
+
+  renderCurrentTracks();
+
+ }catch(error){
+  console.warn("Contador temporariamente indisponível:",error);
+ }
+}
+
+/* =========================================
+   NOTIFICAÇÕES
+========================================= */
 
 function notify(message){
  const el = document.getElementById("toast");
@@ -432,6 +471,15 @@ function fmt(value){
  return Math.floor(value/60) + ":" +
   String(Math.floor(value%60)).padStart(2,"0");
 }
+
+/* =========================================
+   PLAYER
+========================================= */
+
+let currentIndex = -1;
+let currentView = "inicio";
+
+const audio = document.getElementById("audio");
 
 function playTrack(index){
  const track = tracks[index];
@@ -506,7 +554,7 @@ function previousTrack(){
 }
 
 /* =========================================
-   RENDERIZAÇÃO DO CATÁLOGO
+   CARTÕES DAS MÚSICAS
 ========================================= */
 
 function renderTracks(list){
@@ -529,6 +577,25 @@ function renderTracks(list){
    ? `<img class="cover" src="${track.cover}" alt="Capa de ${track.title}">`
    : `<div class="placeholder">♫</div>`;
 
+  let downloadStat = "";
+
+  if(track.available){
+   if(track.downloads === null){
+    downloadStat = `
+     <div class="download-stat">
+      <span>↓</span>
+      <span class="loading">Consultando downloads...</span>
+     </div>`;
+   }else{
+    downloadStat = `
+     <div class="download-stat">
+      <span>↓</span>
+      <strong>${track.downloads.toLocaleString("pt-BR")}</strong>
+      <span>downloads</span>
+     </div>`;
+   }
+  }
+
   card.innerHTML = `
    ${cover}
    <h3>${track.title}</h3>
@@ -544,19 +611,36 @@ function renderTracks(list){
      track.available
       ? `
        <button class="small-btn" onclick="showLyrics()">Ver letra</button>
-       <a class="small-btn"
-        href="${track.download}"
-        download>
+       <a class="small-btn" href="${track.download}" download>
         ↓ MP3
        </a>
       `
       : `<button class="small-btn" disabled>Em breve</button>`
     }
    </div>
+   ${downloadStat}
   `;
 
   grid.appendChild(card);
  });
+}
+
+function renderCurrentTracks(){
+ const grid = document.getElementById("trackGrid");
+ if(!grid) return;
+
+ if(currentView === "downloads"){
+  renderTracks(tracks.filter(track=>track.available));
+ }else if(currentView === "inicio" || currentView === "explorar"){
+  const search = document.getElementById("search").value
+   .toLocaleLowerCase("pt-BR");
+
+  renderTracks(tracks.filter(track=>
+   (track.title+" "+track.style)
+    .toLocaleLowerCase("pt-BR")
+    .includes(search)
+  ));
+ }
 }
 
 /* =========================================
@@ -596,7 +680,7 @@ function renderHome(){
 }
 
 /* =========================================
-   PÁGINA DA LETRA E LICENÇA
+   LETRA E LICENÇA
 ========================================= */
 
 function showLyrics(){
@@ -614,15 +698,17 @@ function showLyrics(){
 
    <h2>Pode Chamar Como Quiser</h2>
 
-   <p style="color:var(--muted)">
-    Alma de Alambique
-   </p>
+   <p style="color:var(--muted)">Alma de Alambique</p>
 
    <div class="track-actions">
     <button class="play" onclick="playTrack(0)">▶</button>
     <a class="small-btn" href="${RELEASE_AUDIO}" download>
      ↓ Baixar MP3 320 kbps
     </a>
+   </div>
+
+   <div class="download-stat" id="lyricsDownloads">
+    ↓ Consultando downloads...
    </div>
 
    <div class="lyrics" id="lyricsText"></div>
@@ -663,11 +749,22 @@ function showLyrics(){
      ↓ Baixar música em MP3 320 kbps
     </a>
    </div>
-
   </div>
  `;
 
  document.getElementById("lyricsText").textContent = lyrics;
+ updateLyricsCounter();
+}
+
+function updateLyricsCounter(){
+ const el = document.getElementById("lyricsDownloads");
+ if(!el) return;
+
+ const count = tracks[0].downloads;
+
+ el.textContent = count === null
+  ? "↓ Contador temporariamente indisponível"
+  : "↓ " + count.toLocaleString("pt-BR") + " downloads registrados";
 }
 
 /* =========================================
@@ -741,21 +838,22 @@ function showView(view){
  );
 }
 
-/* =========================================
-   EVENTOS E CONTROLES
-========================================= */
-
 document.querySelectorAll(".nav button").forEach(button=>{
  button.addEventListener("click",()=>{
   showView(button.dataset.view);
  });
 });
 
+/* =========================================
+   PESQUISA
+========================================= */
+
 document.getElementById("search").addEventListener("input",event=>{
  const term = event.target.value.toLocaleLowerCase("pt-BR");
 
  if(currentView === "sobre" || currentView === "playlists"){
   showView("explorar");
+  document.getElementById("search").value = term;
  }
 
  renderTracks(
@@ -766,6 +864,10 @@ document.getElementById("search").addEventListener("input",event=>{
   )
  );
 });
+
+/* =========================================
+   EVENTOS DO PLAYER
+========================================= */
 
 audio.addEventListener("timeupdate",()=>{
  document.getElementById("elapsed").textContent =
@@ -809,6 +911,12 @@ document.getElementById("progress").addEventListener("click",event=>{
 
 audio.volume = .8;
 renderHome();
+
+/* Consulta o contador ao abrir o portal */
+updateDownloadCounts();
+
+/* Atualiza o contador a cada cinco minutos */
+setInterval(updateDownloadCounts,300000);
 </script>
 </body>
 </html>
