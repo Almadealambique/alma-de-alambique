@@ -26,9 +26,21 @@ button{cursor:pointer}
 }
 .brand{display:flex;align-items:center;gap:11px;margin-bottom:42px}
 .brand-icon{
- width:43px;height:43px;border-radius:13px;display:grid;
- place-items:center;background:linear-gradient(135deg,#7664ee,#27cce8);
- font-size:23px
+width:43px;
+height:43px;
+border-radius:8px;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+background:transparent;
+flex-shrink:0;
+}
+
+.brand-icon img{
+width:100%;
+height:100%;
+object-fit:contain;
 }
 .brand-name{font-weight:800;letter-spacing:1px}
 .brand-sub{font-size:9px;color:#a99aff;letter-spacing:2px;margin-top:4px}
@@ -166,7 +178,9 @@ button{cursor:pointer}
 
 <aside class="sidebar">
  <div class="brand">
-  <div class="brand-icon">♫</div>
+  <div class="brand-icon">
+  <img src="logo-alma-de-alambique.png" alt="Alma de Alambique">
+</div>
   <div>
    <div class="brand-name">ALMA</div>
    <div class="brand-sub">DE ALAMBIQUE</div>
