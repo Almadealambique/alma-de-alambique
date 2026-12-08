@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -154,21 +153,19 @@ filter:none;
  border-radius:30px;font-size:12px;display:none;z-index:20
 }
 .footer-note{font-size:10px;color:var(--muted);margin-top:35px}
- .mobile-menu-btn{
-display:none;
+.mobile-menu-btn{display:none}
+@media(max-width:950px){
+ .track-grid{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:950px){.track-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
  .sidebar{
-display:block;
-transform:translateX(-100%);
-transition:transform .25s ease;
-z-index:30;
-box-shadow:5px 0 25px rgba(0,0,0,.4);
-}
-.sidebar.mobile-open{
-transform:translateX(0);
-}
+  display:block;
+  transform:translateX(-100%);
+  transition:transform .25s ease;
+  z-index:30;
+  box-shadow:5px 0 25px rgba(0,0,0,.4);
+ }
+ .sidebar.mobile-open{transform:translateX(0)}
  .main{margin:0;width:100%;padding:20px 15px}
  .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .hero{padding:25px 20px}
@@ -181,22 +178,18 @@ transform:translateX(0);
  .control-buttons{gap:12px}
  .progress-row{gap:5px}
  .volume{display:none}
-.mobile-menu-btn{
-display:block;
-background:#171b2b;
-color:white;
-border:1px solid #34394d;
-border-radius:9px;
-padding:9px 13px;
-font-size:22px;
-cursor:pointer;
-}
-.topbar{
-flex-direction:row;
-align-items:center;
-}
-.topbar > div:first-child{
-flex:1;
+ .mobile-menu-btn{
+  display:block;
+  background:#171b2b;
+  color:white;
+  border:1px solid #34394d;
+  border-radius:9px;
+  padding:9px 13px;
+  font-size:22px;
+  cursor:pointer;
+ }
+ .topbar{flex-direction:row;align-items:center}
+ .topbar > div:first-child{flex:1}
 }
 </style>
 </head>
@@ -207,8 +200,8 @@ flex:1;
 <aside class="sidebar">
  <div class="brand">
   <div class="brand-icon">
-  <img src="logo-alma-de-alambique-claro.jpg" alt="Alma de Alambique">
-</div>
+   <img src="logo-alma-de-alambique-claro.jpg" alt="Alma de Alambique">
+  </div>
   <div>
    <div class="brand-name">ALMA</div>
    <div class="brand-sub">DE ALAMBIQUE</div>
@@ -237,9 +230,7 @@ flex:1;
 
 <main class="main">
  <div class="topbar">
-  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
-  ☰
-</button>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
   <div>
    <div class="greeting">BEM-VINDO À ALMA DE ALAMBIQUE</div>
    <h2 id="pageTitle">Descubra novas músicas</h2>
@@ -254,29 +245,22 @@ flex:1;
    Explore um universo musical inspirado na cachaça,
    nas pessoas, nas histórias e na cultura dos alambiques.
   </p>
-  <button class="primary" onclick="showView('explorar')">
-   Explorar catálogo →
-  </button>
+  <button class="primary" onclick="showView('explorar')">Explorar catálogo →</button>
  </section>
 
  <div id="content"></div>
- <div class="footer-note">
-  Alma de Alambique — Músicas para Todos.
- </div>
+ <div class="footer-note">Alma de Alambique — Músicas para Todos.</div>
 </main>
 </div>
 
 <div class="player">
  <div class="now-playing">
-  <img class="mini-cover" id="miniCover"
-   src="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg"
-   alt="Capa da música">
+  <img class="mini-cover" id="miniCover" src="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg" alt="Capa da música">
   <div style="min-width:0">
    <strong id="currentTitle">Alma de Alambique</strong>
    <small id="currentArtist">Escolha uma música</small>
   </div>
  </div>
-
  <div class="controls">
   <div class="control-buttons">
    <button onclick="previousTrack()" title="Anterior">|◀</button>
@@ -285,16 +269,11 @@ flex:1;
   </div>
   <div class="progress-row">
    <small id="elapsed">0:00</small>
-   <div class="progress" id="progress">
-    <div class="progress-fill" id="progressFill"></div>
-   </div>
+   <div class="progress" id="progress"><div class="progress-fill" id="progressFill"></div></div>
    <small id="duration">0:00</small>
   </div>
  </div>
-
- <div class="volume">
-  ♫ <input type="range" min="0" max="1" step=".01" value=".8" id="volume">
- </div>
+ <div class="volume">♫ <input type="range" min="0" max="1" step=".01" value=".8" id="volume"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -313,6 +292,10 @@ const RELEASES = {
  segredoMadeira: {
   api: "https://api.github.com/repos/Almadealambique/alma-de-alambique/releases/tags/v1.0.0-o-segredo-da-madeira",
   audio: "https://github.com/Almadealambique/alma-de-alambique/releases/download/v1.0.0-o-segredo-da-madeira/o-segredo-da-madeira-320kbps.mp3"
+ },
+ caipirinha: {
+  api: "https://api.github.com/repos/Almadealambique/alma-de-alambique/releases/tags/v1.0.0-caipirinha-meu-bem",
+  audio: "https://github.com/Almadealambique/alma-de-alambique/releases/download/v1.0.0-caipirinha-meu-bem/caipirinha-meu-bem-320kbps.mp3"
  }
 };
 
@@ -320,7 +303,7 @@ const RELEASES = {
    LETRA: PODE CHAMAR COMO QUISER
 ========================================= */
 
-const lyricsPodeChamar = `[Verso 1]
+const lyricsPodeChamar = `PODE CHAMAR COMO QUISER
 
 Lá no interior é pinga, na cidade é caninha
 Tem quem chame de branquinha, tem quem diga que é danada
@@ -328,14 +311,10 @@ Tem quem peça uma dose, tem quem peça a saideira
 Quando a conversa esquenta, já vem outra da prateleira
 E vai longe a noite inteira
 
-[Pré-Refrão]
-
 É conversa que se estende
 É lembrança que aparece
 É uma cachaça atrás da outra
 Essa noite vai ser boa
-
-[Refrão]
 
 Pode chamar como quiser
 Pinga, caninha ou branquinha
@@ -346,22 +325,16 @@ Pode chamar como quiser
 Deixa a viola tocar
 Quando a cachaça vira prosa
 Tem história pra contar
-
-[Verso 2]
 
 Tem nome que vem de longe, tem nome que o tempo guarda
 Tem palavra que atravessa geração após geração
 Tem mé, tem marvada, tem aguardente na conversa
 Cada canto tem seu jeito, cada história tem sua terra
 
-[Pré-Refrão]
-
 É conversa que se estende
 É lembrança que aparece
 É uma cachaça atrás da outra
 Essa noite vai ser boa
-
-[Refrão]
 
 Pode chamar como quiser
 Pinga, caninha ou branquinha
@@ -372,8 +345,6 @@ Pode chamar como quiser
 Deixa a viola tocar
 Quando a cachaça vira prosa
 Tem história pra contar
-
-[Ponte]
 
 Puxa a viola, meu amigo
 Deixa a roda continuar
@@ -384,8 +355,6 @@ Tem motivo pra brindar
 Quando a cachaça vira música
 Todo mundo quer cantar
 
-[Refrão Final — CORO]
-
 Pode chamar como quiser
 Pinga, caninha ou branquinha
 Cada canto chama de um jeito
@@ -396,15 +365,12 @@ Deixa a viola tocar
 Quando a cachaça vira prosa
 Tem história pra contar
 
-[Outro]
-
 Pode chamar como quiser
 Se tem na garrafa
 Tem Alma de Alambique!`;
 
 /* =========================================
-   LETRA OFICIAL: O SEGREDO DA MADEIRA
-   Transcrição integral do documento enviado
+   LETRA: O SEGREDO DA MADEIRA
 ========================================= */
 
 const lyricsSegredoMadeira = `O Segredo da Madeira
@@ -469,7 +435,76 @@ São tantos sabores...
 Alma de Alambique!`;
 
 /* =========================================
-   CATÁLOGO: SOMENTE DUAS MÚSICAS
+   LETRA: CAIPIRINHA, MEU BEM
+========================================= */
+
+const lyricsCaipirinha = `CAIPIRINHA, MEU BEM
+
+— Garçom, capricha na receita!
+
+— Vai querer com quê?
+
+— Aquilo que o Brasil tem de melhor!
+
+Tem limão cortado na mesa,
+Tem gelo esperando chegar,
+Um pouquinho de açúcar na mistura,
+Mas tem um segredo pra completar.
+
+Não adianta ter receita,
+Nem querer improvisar,
+Se não tiver boa cachaça,
+Não tem samba pra dançar!
+
+Já tá no copo, mexe com jeito,
+Que hoje ninguém fica parado,
+Quando a cachaça encontra o limão,
+O Brasil fica apaixonado!
+
+Caipirinha, caipirinha,
+É coisa boa de se provar!
+Cachaça, limão e gelo,
+É o Brasil com seu jeito de brindar!
+
+Caipirinha, caipirinha,
+Tem sabor e tradição,
+Quando ela chega na roda,
+Bate forte o coração!
+
+No boteco da esquina,
+Todo mundo já conhece,
+Tem quem peça no copo alto,
+Tem quem peça que capriche.
+
+Na varanda ou na praia,
+No barzinho ou no quintal,
+A caipirinha tem seu jeito,
+Tem seu charme nacional!
+
+Pode vir de norte a sul,
+Pode vir de qualquer lugar,
+Mas se a cachaça for boa,
+A receita vai brilhar!
+
+Caipirinha, caipirinha,
+É coisa boa de se provar!
+Cachaça, limão e gelo,
+É o Brasil com seu jeito de brindar!
+
+Caipirinha, caipirinha,
+Nossa marca, nossa paixão,
+Tem um pouco de Brasil
+Dentro de cada copo na mão!
+
+— E aí, meu amigo, mais uma?
+
+— Só se for pra acompanhar o samba!
+
+Porque se tem caipirinha,
+tem Alma de Alambique!`;
+
+/* =========================================
+   CATÁLOGO MUSICAL
 ========================================= */
 
 const tracks = [
@@ -483,7 +518,8 @@ const tracks = [
   available:true,
   assetName:"pode-chamar-como-quiser-320kbps.mp3",
   lyrics:lyricsPodeChamar,
-  downloads:null
+  downloads:null,
+  collection:"alambique"
  },
  {
   title:"O Segredo da Madeira",
@@ -495,7 +531,21 @@ const tracks = [
   available:true,
   assetName:"o-segredo-da-madeira-320kbps.mp3",
   lyrics:lyricsSegredoMadeira,
-  downloads:null
+  downloads:null,
+  collection:"alambique"
+ },
+ {
+  title:"Caipirinha, Meu Bem",
+  style:"Samba",
+  cover:"caipirinha-meu-bem-capa.webp",
+  src:RELEASES.caipirinha.audio,
+  download:RELEASES.caipirinha.audio,
+  releaseApi:RELEASES.caipirinha.api,
+  available:true,
+  assetName:"caipirinha-meu-bem-320kbps.mp3",
+  lyrics:lyricsCaipirinha,
+  downloads:null,
+  collection:"brasileiros"
  }
 ];
 
@@ -555,6 +605,7 @@ function fmt(value){
 
 let currentIndex = -1;
 let currentView = "inicio";
+let currentCollection = null;
 const audio = document.getElementById("audio");
 
 function playTrack(index){
@@ -648,7 +699,7 @@ function renderTracks(list){
    <h3>${track.title}</h3>
    <p>${track.style}</p>
    <div class="track-actions">
-    <button class="play" onclick="playTrack(${index})">▶</button>
+    <button class="play" onclick="playTrack(${index})" aria-label="Reproduzir ${track.title}">▶</button>
     <button class="small-btn" onclick="showLyrics(${index})">Ver letra</button>
     <a class="small-btn" href="${track.download}" download>↓ MP3</a>
    </div>
@@ -665,9 +716,21 @@ function renderCurrentTracks(){
 
  const search = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
 
- renderTracks(tracks.filter(track=>
+ let list = tracks.filter(track=>
   (track.title+" "+track.style).toLocaleLowerCase("pt-BR").includes(search)
- ));
+ );
+
+ if(currentView==="colecao" && currentCollection){
+  if(currentCollection==="alambique"){
+   list = list.filter(track=>track.collection==="alambique");
+  }else if(currentCollection==="brasileiros"){
+   list = list.filter(track=>track.style.toLocaleLowerCase("pt-BR").includes("samba") ||
+    track.style.toLocaleLowerCase("pt-BR").includes("folk") ||
+    track.style.toLocaleLowerCase("pt-BR").includes("brasileira"));
+  }
+ }
+
+ renderTracks(list);
 }
 
 /* =========================================
@@ -675,6 +738,8 @@ function renderCurrentTracks(){
 ========================================= */
 
 function renderHome(){
+ currentCollection = null;
+
  document.getElementById("content").innerHTML = `
   <div class="section-head">
    <h2>Músicas em destaque</h2>
@@ -688,26 +753,20 @@ function renderHome(){
   </div>
 
   <div class="track-grid">
-  <button class="panel" type="button"
-onclick="showView('explorar')"
-style="width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit">
+   <button class="panel" type="button" onclick="showCollection('alambique')" style="text-align:left;color:inherit;font:inherit">
     🎸 <strong>Sons do Alambique</strong>
     <p>Canções e histórias da cachaça.</p>
-</button>
+   </button>
 
-<button class="panel" type="button"
-onclick="showView('explorar')"
-style="width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit">
+   <button class="panel" type="button" onclick="showCollection('brasileiros')" style="text-align:left;color:inherit;font:inherit">
     🎙️ <strong>Ritmos brasileiros</strong>
     <p>Diferentes estilos musicais.</p>
-</button>
+   </button>
 
-<button class="panel" type="button"
-onclick="showView('explorar')"
-style="width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit">
+   <button class="panel" type="button" onclick="showCollection('todos')" style="text-align:left;color:inherit;font:inherit">
     🎧 <strong>Universo Alma</strong>
     <p>Todo o catálogo musical.</p>
-</button>
+   </button>
   </div>
  `;
 
@@ -722,6 +781,7 @@ function showLyrics(trackIndex=0){
  const track = tracks[trackIndex];
  if(!track) return;
 
+ currentView = "letra";
  document.getElementById("hero").style.display = "none";
  document.getElementById("pageTitle").textContent = track.title;
 
@@ -807,11 +867,39 @@ function updateLyricsCounter(){
 }
 
 /* =========================================
-   NAVEGAÇÃO
+   COLEÇÕES
 ========================================= */
+
+function showCollection(collection){
+ currentCollection = collection;
+ currentView = "colecao";
+
+ document.getElementById("hero").style.display = "none";
+ document.getElementById("search").value = "";
+
+ const titles = {
+  alambique:"Sons do Alambique",
+  brasileiros:"Ritmos brasileiros",
+  todos:"Universo Alma"
+ };
+
+ document.getElementById("pageTitle").textContent = titles[collection];
+
+ document.getElementById("content").innerHTML = `
+  <div class="section-head">
+   <h2>${titles[collection]}</h2>
+   <span>COLEÇÃO ALMA DE ALAMBIQUE</span>
+  </div>
+  <div class="track-grid" id="trackGrid"></div>
+  <button class="secondary" onclick="showView('inicio')">← Voltar ao início</button>
+ `;
+
+ renderCurrentTracks();
+}
 
 function showView(view){
  currentView = view;
+ currentCollection = null;
 
  document.querySelectorAll(".nav button").forEach(button=>{
   button.classList.toggle("active",button.dataset.view===view);
@@ -855,7 +943,12 @@ function showView(view){
   document.getElementById("content").innerHTML = `
    <div class="panel">
     <h2>Playlists e coleções</h2>
-    <p>Sons do Alambique • Ritmos brasileiros • Universo Alma</p>
+    <p>Escolha uma coleção para explorar:</p>
+    <div class="track-actions">
+     <button class="small-btn" onclick="showCollection('alambique')">Sons do Alambique</button>
+     <button class="small-btn" onclick="showCollection('brasileiros')">Ritmos brasileiros</button>
+     <button class="small-btn" onclick="showCollection('todos')">Universo Alma</button>
+    </div>
    </div>
   `;
   return;
@@ -870,12 +963,17 @@ function showView(view){
   <div class="track-grid" id="trackGrid"></div>
  `;
 
- renderTracks(tracks);
+ renderCurrentTracks();
 }
+
+/* =========================================
+   NAVEGAÇÃO DO MENU
+========================================= */
 
 document.querySelectorAll(".nav button").forEach(button=>{
  button.addEventListener("click",()=>{
   showView(button.dataset.view);
+  document.querySelector(".sidebar").classList.remove("mobile-open");
  });
 });
 
@@ -886,9 +984,14 @@ document.querySelectorAll(".nav button").forEach(button=>{
 document.getElementById("search").addEventListener("input",()=>{
  const term = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
 
- if(currentView==="sobre" || currentView==="playlists"){
+ if(currentView==="sobre" || currentView==="playlists" || currentView==="letra"){
   showView("explorar");
   document.getElementById("search").value = term;
+ }
+
+ if(currentView==="colecao"){
+  renderCurrentTracks();
+  return;
  }
 
  renderTracks(tracks.filter(track=>
@@ -930,19 +1033,20 @@ document.getElementById("progress").addEventListener("click",event=>{
 });
 
 /* =========================================
-   INICIALIZAÇÃO
+   MENU MOBILE
 ========================================= */
+
 const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 const sidebar = document.querySelector(".sidebar");
 
-mobileMenuBtn.addEventListener("click", () => {
-  sidebar.classList.toggle("mobile-open");
+mobileMenuBtn.addEventListener("click",()=>{
+ sidebar.classList.toggle("mobile-open");
 });
-document.querySelectorAll(".nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    sidebar.classList.remove("mobile-open");
-  });
-});
+
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
+
 audio.volume = .8;
 renderHome();
 updateDownloadCounts();
@@ -951,3 +1055,5 @@ setInterval(updateDownloadCounts,300000);
 </script>
 </body>
 </html>
+
+
