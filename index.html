@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -153,19 +154,21 @@ filter:none;
  border-radius:30px;font-size:12px;display:none;z-index:20
 }
 .footer-note{font-size:10px;color:var(--muted);margin-top:35px}
-.mobile-menu-btn{display:none}
-@media(max-width:950px){
- .track-grid{grid-template-columns:repeat(3,1fr)}
+ .mobile-menu-btn{
+display:none;
 }
+@media(max-width:950px){.track-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
  .sidebar{
-  display:block;
-  transform:translateX(-100%);
-  transition:transform .25s ease;
-  z-index:30;
-  box-shadow:5px 0 25px rgba(0,0,0,.4);
- }
- .sidebar.mobile-open{transform:translateX(0)}
+display:block;
+transform:translateX(-100%);
+transition:transform .25s ease;
+z-index:30;
+box-shadow:5px 0 25px rgba(0,0,0,.4);
+}
+.sidebar.mobile-open{
+transform:translateX(0);
+}
  .main{margin:0;width:100%;padding:20px 15px}
  .track-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .hero{padding:25px 20px}
@@ -178,18 +181,22 @@ filter:none;
  .control-buttons{gap:12px}
  .progress-row{gap:5px}
  .volume{display:none}
- .mobile-menu-btn{
-  display:block;
-  background:#171b2b;
-  color:white;
-  border:1px solid #34394d;
-  border-radius:9px;
-  padding:9px 13px;
-  font-size:22px;
-  cursor:pointer;
- }
- .topbar{flex-direction:row;align-items:center}
- .topbar > div:first-child{flex:1}
+.mobile-menu-btn{
+display:block;
+background:#171b2b;
+color:white;
+border:1px solid #34394d;
+border-radius:9px;
+padding:9px 13px;
+font-size:22px;
+cursor:pointer;
+}
+.topbar{
+flex-direction:row;
+align-items:center;
+}
+.topbar > div:first-child{
+flex:1;
 }
 </style>
 </head>
@@ -200,8 +207,8 @@ filter:none;
 <aside class="sidebar">
  <div class="brand">
   <div class="brand-icon">
-   <img src="logo-alma-de-alambique-claro.jpg" alt="Alma de Alambique">
-  </div>
+  <img src="logo-alma-de-alambique-claro.jpg" alt="Alma de Alambique">
+</div>
   <div>
    <div class="brand-name">ALMA</div>
    <div class="brand-sub">DE ALAMBIQUE</div>
@@ -230,7 +237,9 @@ filter:none;
 
 <main class="main">
  <div class="topbar">
-  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">☰</button>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+  ☰
+</button>
   <div>
    <div class="greeting">BEM-VINDO À ALMA DE ALAMBIQUE</div>
    <h2 id="pageTitle">Descubra novas músicas</h2>
@@ -245,22 +254,30 @@ filter:none;
    Explore um universo musical inspirado na cachaça,
    nas pessoas, nas histórias e na cultura dos alambiques.
   </p>
-  <button class="primary" onclick="showView('explorar')">Explorar catálogo →</button>
+  <button class="primary" onclick="showView('explorar')">
+   Explorar catálogo →
+  </button>
  </section>
 
  <div id="content"></div>
- <div class="footer-note">Alma de Alambique — Músicas para Todos.</div>
+ <div class="footer-note">
+  Alma de Alambique — Músicas para Todos.
+  <br>Contato: <a href="mailto:almadealambique@gmail.com" style="color:var(--muted);text-decoration:none">almadealambique@gmail.com</a>
+ </div>
 </main>
 </div>
 
 <div class="player">
  <div class="now-playing">
-  <img class="mini-cover" id="miniCover" src="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg" alt="Capa da música">
+  <img class="mini-cover" id="miniCover"
+   src="Alma_de_Alambique_Pode_Chamar_1400x1400.jpg"
+   alt="Capa da música">
   <div style="min-width:0">
    <strong id="currentTitle">Alma de Alambique</strong>
    <small id="currentArtist">Escolha uma música</small>
   </div>
  </div>
+
  <div class="controls">
   <div class="control-buttons">
    <button onclick="previousTrack()" title="Anterior">|◀</button>
@@ -269,11 +286,16 @@ filter:none;
   </div>
   <div class="progress-row">
    <small id="elapsed">0:00</small>
-   <div class="progress" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+   <div class="progress" id="progress">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
    <small id="duration">0:00</small>
   </div>
  </div>
- <div class="volume">♫ <input type="range" min="0" max="1" step=".01" value=".8" id="volume"></div>
+
+ <div class="volume">
+  ♫ <input type="range" min="0" max="1" step=".01" value=".8" id="volume">
+ </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -325,715 +347,3 @@ Pode chamar como quiser
 Deixa a viola tocar
 Quando a cachaça vira prosa
 Tem história pra contar
-
-Tem nome que vem de longe, tem nome que o tempo guarda
-Tem palavra que atravessa geração após geração
-Tem mé, tem marvada, tem aguardente na conversa
-Cada canto tem seu jeito, cada história tem sua terra
-
-É conversa que se estende
-É lembrança que aparece
-É uma cachaça atrás da outra
-Essa noite vai ser boa
-
-Pode chamar como quiser
-Pinga, caninha ou branquinha
-Cada canto chama de um jeito
-Mas cachaça é o nome dela!
-
-Pode chamar como quiser
-Deixa a viola tocar
-Quando a cachaça vira prosa
-Tem história pra contar
-
-Puxa a viola, meu amigo
-Deixa a roda continuar
-Se a conversa tá gostosa
-Ninguém quer se despedir
-Tem lembrança
-Tem motivo pra brindar
-Quando a cachaça vira música
-Todo mundo quer cantar
-
-Pode chamar como quiser
-Pinga, caninha ou branquinha
-Cada canto chama de um jeito
-Mas cachaça é o nome dela!
-
-Pode chamar como quiser
-Deixa a viola tocar
-Quando a cachaça vira prosa
-Tem história pra contar
-
-Pode chamar como quiser
-Se tem na garrafa
-Tem Alma de Alambique!`;
-
-/* =========================================
-   LETRA: O SEGREDO DA MADEIRA
-========================================= */
-
-const lyricsSegredoMadeira = `O Segredo da Madeira
-
-Depois que deixa o alambique
-Uma nova etapa vai começar
-É no encontro com a madeira
-Que outros sabores vão chegar
-
-Tem barril que guarda aromas
-Tem madeira que dá cor
-Cada escolha abre caminhos
-Cada uma tem seu sabor
-
-É carvalho, é amburana
-É bálsamo e jequitibá
-Amendoim e também ipê
-Tantas madeiras pra explorar!
-
-Cada uma tem seu encanto
-Seu aroma e seu sabor
-Tantas formas de envelhecer
-Tantas experiências de valor!
-
-Muda a madeira, muda o sabor
-Cada barril tem seu valor!
-Muda o aroma, muda a cor
-Cada escolha, uma nova experiência!
-
-Tem madeira que perfuma
-Tem madeira que dá cor
-Umas trazem mais presença
-Outras mostram seu valor
-
-Uma viagem de aromas
-Tantas formas de apreciar
-Cada cachaça envelhecida
-Tem um mundo pra revelar
-
-É carvalho, é amburana
-É bálsamo e jequitibá
-Amendoim e também ipê
-Tantas madeiras pra explorar!
-
-Muda a madeira, muda o sabor
-Cada barril tem seu valor!
-Muda o aroma, muda a cor
-Cada escolha, uma nova experiência!
-
-Não é só o tempo que conta
-Nem somente o barril
-É a madeira escolhida
-É a riqueza do Brasil!
-
-Muda a madeira, muda o sabor
-Cada barril tem seu valor!
-Muda o aroma, muda a cor
-Cada escolha, uma nova experiência!
-
-São tantas madeiras
-São tantos sabores...
-Alma de Alambique!`;
-
-/* =========================================
-   LETRA: CAIPIRINHA, MEU BEM
-========================================= */
-
-const lyricsCaipirinha = `CAIPIRINHA, MEU BEM
-
-— Garçom, capricha na receita!
-
-— Vai querer com quê?
-
-— Aquilo que o Brasil tem de melhor!
-
-Tem limão cortado na mesa,
-Tem gelo esperando chegar,
-Um pouquinho de açúcar na mistura,
-Mas tem um segredo pra completar.
-
-Não adianta ter receita,
-Nem querer improvisar,
-Se não tiver boa cachaça,
-Não tem samba pra dançar!
-
-Já tá no copo, mexe com jeito,
-Que hoje ninguém fica parado,
-Quando a cachaça encontra o limão,
-O Brasil fica apaixonado!
-
-Caipirinha, caipirinha,
-É coisa boa de se provar!
-Cachaça, limão e gelo,
-É o Brasil com seu jeito de brindar!
-
-Caipirinha, caipirinha,
-Tem sabor e tradição,
-Quando ela chega na roda,
-Bate forte o coração!
-
-No boteco da esquina,
-Todo mundo já conhece,
-Tem quem peça no copo alto,
-Tem quem peça que capriche.
-
-Na varanda ou na praia,
-No barzinho ou no quintal,
-A caipirinha tem seu jeito,
-Tem seu charme nacional!
-
-Pode vir de norte a sul,
-Pode vir de qualquer lugar,
-Mas se a cachaça for boa,
-A receita vai brilhar!
-
-Caipirinha, caipirinha,
-É coisa boa de se provar!
-Cachaça, limão e gelo,
-É o Brasil com seu jeito de brindar!
-
-Caipirinha, caipirinha,
-Nossa marca, nossa paixão,
-Tem um pouco de Brasil
-Dentro de cada copo na mão!
-
-— E aí, meu amigo, mais uma?
-
-— Só se for pra acompanhar o samba!
-
-Porque se tem caipirinha,
-tem Alma de Alambique!`;
-
-/* =========================================
-   CATÁLOGO MUSICAL
-========================================= */
-
-const tracks = [
- {
-  title:"Pode Chamar Como Quiser",
-  style:"Música brasileira",
-  cover:"Alma_de_Alambique_Pode_Chamar_1400x1400.jpg",
-  src:RELEASES.podeChamar.audio,
-  download:RELEASES.podeChamar.audio,
-  releaseApi:RELEASES.podeChamar.api,
-  available:true,
-  assetName:"pode-chamar-como-quiser-320kbps.mp3",
-  lyrics:lyricsPodeChamar,
-  downloads:null,
-  collection:"alambique"
- },
- {
-  title:"O Segredo da Madeira",
-  style:"Brazilian Folk Pop",
-  cover:"o-segredo-da-madeira-capa.webp",
-  src:RELEASES.segredoMadeira.audio,
-  download:RELEASES.segredoMadeira.audio,
-  releaseApi:RELEASES.segredoMadeira.api,
-  available:true,
-  assetName:"o-segredo-da-madeira-320kbps.mp3",
-  lyrics:lyricsSegredoMadeira,
-  downloads:null,
-  collection:"alambique"
- },
- {
-  title:"Caipirinha, Meu Bem",
-  style:"Samba",
-  cover:"caipirinha-meu-bem-capa.webp",
-  src:RELEASES.caipirinha.audio,
-  download:RELEASES.caipirinha.audio,
-  releaseApi:RELEASES.caipirinha.api,
-  available:true,
-  assetName:"caipirinha-meu-bem-320kbps.mp3",
-  lyrics:lyricsCaipirinha,
-  downloads:null,
-  collection:"brasileiros"
- }
-];
-
-/* =========================================
-   CONTADOR AUTOMÁTICO DE DOWNLOADS
-========================================= */
-
-async function updateDownloadCounts(){
- try{
-  await Promise.all(tracks.map(async track=>{
-   const response = await fetch(track.releaseApi,{
-    method:"GET",
-    headers:{"Accept":"application/vnd.github+json"},
-    cache:"no-store"
-   });
-
-   if(!response.ok) throw new Error("Falha ao consultar o Release");
-
-   const release = await response.json();
-   const asset = release.assets.find(item=>item.name===track.assetName);
-
-   if(asset) track.downloads = asset.download_count;
-  }));
-
-  renderCurrentTracks();
-  updateLyricsCounter();
-
- }catch(error){
-  console.warn("Contador temporariamente indisponível:",error);
- }
-}
-
-/* =========================================
-   NOTIFICAÇÕES E FORMATAÇÃO
-========================================= */
-
-function notify(message){
- const el = document.getElementById("toast");
- el.textContent = message;
- el.style.display = "block";
-
- clearTimeout(window.toastTimer);
- window.toastTimer = setTimeout(()=>{
-  el.style.display = "none";
- },3000);
-}
-
-function fmt(value){
- if(!Number.isFinite(value)) return "0:00";
- return Math.floor(value/60) + ":" +
-  String(Math.floor(value%60)).padStart(2,"0");
-}
-
-/* =========================================
-   PLAYER
-========================================= */
-
-let currentIndex = -1;
-let currentView = "inicio";
-let currentCollection = null;
-const audio = document.getElementById("audio");
-
-function playTrack(index){
- const track = tracks[index];
- if(!track || !track.available) return;
-
- currentIndex = index;
- audio.src = track.src;
-
- document.getElementById("currentTitle").textContent = track.title;
- document.getElementById("currentArtist").textContent = "Alma de Alambique";
- document.getElementById("miniCover").src = track.cover;
-
- audio.play().catch(()=>{
-  notify("Não foi possível reproduzir o áudio.");
- });
-}
-
-function togglePlay(){
- if(currentIndex < 0){
-  playTrack(0);
-  return;
- }
-
- if(audio.paused){
-  audio.play().catch(()=>notify("Erro ao reproduzir."));
- }else{
-  audio.pause();
- }
-}
-
-function nextTrack(){
- if(currentIndex < 0){
-  playTrack(0);
-  return;
- }
-
- const next = tracks.findIndex((track,index)=>
-  index > currentIndex && track.available
- );
-
- if(next >= 0) playTrack(next);
- else notify("Não há outra faixa disponível.");
-}
-
-function previousTrack(){
- if(currentIndex < 0){
-  playTrack(0);
-  return;
- }
-
- if(audio.currentTime > 3){
-  audio.currentTime = 0;
-  return;
- }
-
- const previous = tracks.findLastIndex((track,index)=>
-  index < currentIndex && track.available
- );
-
- if(previous >= 0) playTrack(previous);
- else audio.currentTime = 0;
-}
-
-/* =========================================
-   CARTÕES DAS MÚSICAS
-========================================= */
-
-function renderTracks(list){
- const grid = document.getElementById("trackGrid");
- if(!grid) return;
-
- grid.innerHTML = "";
-
- if(!list.length){
-  grid.innerHTML = '<p class="panel">Nenhuma música encontrada.</p>';
-  return;
- }
-
- list.forEach(track=>{
-  const index = tracks.indexOf(track);
-  const card = document.createElement("article");
-  card.className = "track";
-
-  const downloadStat = track.downloads === null
-   ? `<div class="download-stat">↓ <span>Consultando downloads...</span></div>`
-   : `<div class="download-stat">↓ <strong>${track.downloads.toLocaleString("pt-BR")}</strong> downloads</div>`;
-
-  card.innerHTML = `
-   <img class="cover" src="${track.cover}" alt="Capa de ${track.title}">
-   <h3>${track.title}</h3>
-   <p>${track.style}</p>
-   <div class="track-actions">
-    <button class="play" onclick="playTrack(${index})" aria-label="Reproduzir ${track.title}">▶</button>
-    <button class="small-btn" onclick="showLyrics(${index})">Ver letra</button>
-    <a class="small-btn" href="${track.download}" download>↓ MP3</a>
-   </div>
-   ${downloadStat}
-  `;
-
-  grid.appendChild(card);
- });
-}
-
-function renderCurrentTracks(){
- const grid = document.getElementById("trackGrid");
- if(!grid) return;
-
- const search = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
-
- let list = tracks.filter(track=>
-  (track.title+" "+track.style).toLocaleLowerCase("pt-BR").includes(search)
- );
-
- if(currentView==="colecao" && currentCollection){
-  if(currentCollection==="alambique"){
-   list = list.filter(track=>track.collection==="alambique");
-  }else if(currentCollection==="brasileiros"){
-   list = list.filter(track=>track.style.toLocaleLowerCase("pt-BR").includes("samba") ||
-    track.style.toLocaleLowerCase("pt-BR").includes("folk") ||
-    track.style.toLocaleLowerCase("pt-BR").includes("brasileira"));
-  }
- }
-
- renderTracks(list);
-}
-
-/* =========================================
-   PÁGINA INICIAL
-========================================= */
-
-function renderHome(){
- currentCollection = null;
-
- document.getElementById("content").innerHTML = `
-  <div class="section-head">
-   <h2>Músicas em destaque</h2>
-   <span>CATÁLOGO ALMA DE ALAMBIQUE</span>
-  </div>
-
-  <div class="track-grid" id="trackGrid"></div>
-
- `;
-
- renderTracks(tracks);
-}
-
-/* =========================================
-   PÁGINA INDIVIDUAL: LETRA E LICENÇA
-========================================= */
-
-function showLyrics(trackIndex=0){
- const track = tracks[trackIndex];
- if(!track) return;
-
- currentView = "letra";
- document.getElementById("hero").style.display = "none";
- document.getElementById("pageTitle").textContent = track.title;
-
- document.getElementById("content").innerHTML = `
-  <div class="panel">
-   <button class="secondary" onclick="showView('inicio')">
-    ← Voltar ao catálogo
-   </button>
-
-   <h2>${track.title}</h2>
-   <p style="color:var(--muted)">Alma de Alambique</p>
-
-   <div class="track-actions">
-    <button class="play" onclick="playTrack(${trackIndex})">▶</button>
-    <a class="small-btn" href="${track.download}" download>
-     ↓ Baixar MP3 320 kbps
-    </a>
-   </div>
-
-   <div class="download-stat" id="lyricsDownloads">
-    ↓ Consultando downloads...
-   </div>
-
-   <div class="lyrics" id="lyricsText"></div>
-
-   <div class="panel license">
-    <h3>Licença gratuita de utilização</h3>
-
-    As músicas identificadas como liberadas poderão ser
-    baixadas gratuitamente e utilizadas como trilha sonora
-    de publicações orgânicas em redes sociais, incluindo
-    Instagram, Facebook, TikTok e YouTube.
-
-    <br><br>
-
-    O uso é permitido em conteúdos pessoais e publicações
-    orgânicas de bares, restaurantes, alambiques, produtores
-    e criadores de conteúdo, com crédito à Alma de Alambique.
-
-    <br><br>
-
-    Não é permitido revender, redistribuir a gravação
-    isoladamente, reivindicar sua autoria ou registrá-la
-    como própria.
-
-    <br><br>
-
-    Anúncios pagos e campanhas publicitárias exigem
-    autorização específica da Alma de Alambique.
-
-    <br><br>
-
-    <strong>Download gratuito:</strong>
-    <br>
-    <a href="${track.download}" download
-     style="color:#a99aff;font-weight:bold">
-     ↓ Baixar música em MP3 320 kbps
-    </a>
-   </div>
-  </div>
- `;
-
- document.getElementById("lyricsText").textContent = track.lyrics;
- updateLyricsCounter();
-}
-
-function updateLyricsCounter(){
- const el = document.getElementById("lyricsDownloads");
- if(!el) return;
-
- const track = tracks.find(item=>
-  item.title===document.getElementById("pageTitle").textContent
- );
-
- if(!track || track.downloads===null){
-  el.textContent = "↓ Contador temporariamente indisponível";
-  return;
- }
-
- el.textContent = "↓ " +
-  track.downloads.toLocaleString("pt-BR") +
-  " downloads registrados";
-}
-
-/* =========================================
-   COLEÇÕES
-========================================= */
-
-function showCollection(collection){
- currentCollection = collection;
- currentView = "colecao";
-
- document.getElementById("hero").style.display = "none";
- document.getElementById("search").value = "";
-
- const titles = {
-  alambique:"Sons do Alambique",
-  brasileiros:"Ritmos brasileiros",
-  todos:"Universo Alma"
- };
-
- document.getElementById("pageTitle").textContent = titles[collection];
-
- document.getElementById("content").innerHTML = `
-  <div class="section-head">
-   <h2>${titles[collection]}</h2>
-   <span>COLEÇÃO ALMA DE ALAMBIQUE</span>
-  </div>
-  <div class="track-grid" id="trackGrid"></div>
-  <button class="secondary" onclick="showView('inicio')">← Voltar ao início</button>
- `;
-
- renderCurrentTracks();
-}
-
-function showView(view){
- currentView = view;
- currentCollection = null;
-
- document.querySelectorAll(".nav button").forEach(button=>{
-  button.classList.toggle("active",button.dataset.view===view);
- });
-
- document.getElementById("hero").style.display =
-  view === "inicio" ? "block" : "none";
-
- document.getElementById("search").value = "";
-
- const titles = {
-  inicio:"Descubra novas músicas",
-  explorar:"Explore nosso catálogo",
-  playlists:"Playlists e coleções",
-  downloads:"Downloads disponíveis",
-  sobre:"Sobre a Alma de Alambique"
- };
-
- document.getElementById("pageTitle").textContent = titles[view];
-
- if(view === "inicio"){
-  renderHome();
-  return;
- }
-
- if(view === "sobre"){
-  document.getElementById("content").innerHTML = `
-   <div class="panel">
-    <h2>Alma de Alambique</h2>
-    <p>Histórias que viram música.</p>
-    <p>
-     Uma plataforma musical independente dedicada
-     à música e à cultura da cachaça.
-    </p>
-   </div>
-  `;
-  return;
- }
-
- if(view === "playlists"){
-  document.getElementById("content").innerHTML = `
-   <div class="panel">
-    <h2>Playlists e coleções</h2>
-    <p>Escolha uma coleção para explorar:</p>
-    <div class="track-actions">
-     <button class="small-btn" onclick="showCollection('alambique')">Sons do Alambique</button>
-     <button class="small-btn" onclick="showCollection('brasileiros')">Ritmos brasileiros</button>
-     <button class="small-btn" onclick="showCollection('todos')">Universo Alma</button>
-    </div>
-   </div>
-  `;
-  return;
- }
-
- document.getElementById("content").innerHTML = `
-  <div class="section-head">
-   <h2>${view === "downloads"
-    ? "Músicas liberadas para download"
-    : "Catálogo musical"}</h2>
-  </div>
-  <div class="track-grid" id="trackGrid"></div>
- `;
-
- renderCurrentTracks();
-}
-
-/* =========================================
-   NAVEGAÇÃO DO MENU
-========================================= */
-
-document.querySelectorAll(".nav button").forEach(button=>{
- button.addEventListener("click",()=>{
-  showView(button.dataset.view);
-  document.querySelector(".sidebar").classList.remove("mobile-open");
- });
-});
-
-/* =========================================
-   PESQUISA
-========================================= */
-
-document.getElementById("search").addEventListener("input",()=>{
- const term = document.getElementById("search").value.toLocaleLowerCase("pt-BR");
-
- if(currentView==="sobre" || currentView==="playlists" || currentView==="letra"){
-  showView("explorar");
-  document.getElementById("search").value = term;
- }
-
- if(currentView==="colecao"){
-  renderCurrentTracks();
-  return;
- }
-
- renderTracks(tracks.filter(track=>
-  (track.title+" "+track.style).toLocaleLowerCase("pt-BR").includes(term)
- ));
-});
-
-/* =========================================
-   EVENTOS DO PLAYER
-========================================= */
-
-audio.addEventListener("timeupdate",()=>{
- document.getElementById("elapsed").textContent = fmt(audio.currentTime);
- document.getElementById("duration").textContent = fmt(audio.duration);
-
- document.getElementById("progressFill").style.width =
-  audio.duration ? (audio.currentTime/audio.duration*100)+"%" : "0%";
-});
-
-audio.addEventListener("play",()=>{
- document.getElementById("playButton").textContent = "Ⅱ";
-});
-
-audio.addEventListener("pause",()=>{
- document.getElementById("playButton").textContent = "▶";
-});
-
-audio.addEventListener("ended",nextTrack);
-
-document.getElementById("volume").addEventListener("input",event=>{
- audio.volume = Number(event.target.value);
-});
-
-document.getElementById("progress").addEventListener("click",event=>{
- if(!audio.duration) return;
-
- const rect = event.currentTarget.getBoundingClientRect();
- audio.currentTime = (event.clientX-rect.left)/rect.width*audio.duration;
-});
-
-/* =========================================
-   MENU MOBILE
-========================================= */
-
-const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-const sidebar = document.querySelector(".sidebar");
-
-mobileMenuBtn.addEventListener("click",()=>{
- sidebar.classList.toggle("mobile-open");
-});
-
-/* =========================================
-   INICIALIZAÇÃO
-========================================= */
-
-audio.volume = .8;
-renderHome();
-updateDownloadCounts();
-setInterval(updateDownloadCounts,300000);
-
-</script>
-</body>
-</html>
-
-
