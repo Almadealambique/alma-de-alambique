@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T18:38:59.003Z",
+  "updatedAt": "2026-12-22T19:01:31.018Z",
   "items": [
     {
       "id": "qual-cachaca-vai-ser",
@@ -21,6 +21,26 @@
       "downloads": 0,
       "collection": "Alma de Alambique",
       "createdAt": "2026-12-22T18:38:59.003Z"
+    },
+    {
+      "id": "a-cachaca-e-por-precaucao",
+      "title": "A Cachaça é por Precaução",
+      "genre": "Sertanejo",
+      "description": "Uma divertida moda sertaneja sobre uma pescaria, uma cobra inesperada e uma boa dose de cachaça como companhia e proteção.",
+      "lyrics": "A CACHAÇA É POR PRECAUÇÃO\r\n— Compadre, não combinamos de parar de beber?\r\n— Combinamos!\r\n— Então que garrafa é essa na mochila?\r\n— É equipamento de segurança!\r\nDois amigos foram pescar,\r\nLá pras bandas do ribeirão,\r\nUm levou vara e isca,\r\nO outro uma garrafa na mão.\r\n— Uai, você não prometeu\r\nQue não ia mais beber?\r\n— Não vou, meu companheiro,\r\nÉ pro veneno de cobra combater!\r\nÉ por precaução, é por precaução!\r\nTem cachaça na mochila,\r\nPro veneno é a solução!\r\nÉ por precaução, é por precaução!\r\nSe uma cobra aparecer,\r\nJá temos proteção!\r\nO parceiro deu risada,\r\nMas resolveu perguntar:\r\n— E se não tiver cobra,\r\nPra quem a pinga vai ficar?\r\nO compadre abriu um sorriso,\r\nRespondeu sem hesitar:\r\n— Não precisa se preocupar,\r\nUma eu trouxe pra soltar!\r\n— Uma o quê, compadre?\r\n— Uma cobra!\r\n— Onde?!\r\n— No saco!\r\nÉ por precaução, é por precaução!\r\nTem cachaça na mochila\r\nE uma cobra no sacão!\r\nÉ por precaução, é por precaução!\r\nEsse compadre é danado,\r\nNão lhe falta explicação!\r\n— Mas essa cobra é venenosa?\r\n— Não sei, compadre... mas a cachaça é de primeira!\r\nE SE TEM CACHAÇA, TEM ALMA DE ALAMBIQUE!",
+      "audio": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/a-cachaca-e-por-precaucao.mp3",
+      "src": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/a-cachaca-e-por-precaucao.mp3",
+      "download": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/a-cachaca-e-por-precaucao.mp3",
+      "cover": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/capas/a-cachaca-e-por-precaucao.jpg",
+      "coverUrl": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/capas/a-cachaca-e-por-precaucao.jpg",
+      "audioPath": "musicas/a-cachaca-e-por-precaucao.mp3",
+      "coverPath": "capas/a-cachaca-e-por-precaucao.jpg",
+      "lyricsPath": "letras/a-cachaca-e-por-precaucao.txt",
+      "assetName": "a-cachaca-e-por-precaucao.mp3",
+      "available": true,
+      "downloads": 0,
+      "collection": "Alma de Alambique",
+      "createdAt": "2026-12-22T19:01:31.018Z"
     }
   ]
 }
