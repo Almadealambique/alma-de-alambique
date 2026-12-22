@@ -1,5 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T00:00:00.000Z",
-  "items": []
+  "updatedAt": "2026-12-22T18:38:59.003Z",
+  "items": [
+    {
+      "id": "qual-cachaca-vai-ser",
+      "title": "Qual Cachaça Vai Ser?",
+      "genre": "Forró",
+      "description": "Uma música alegre e descontraída que celebra a diversidade das cachaças com suas garrafas, cores e rótulos diferentes.",
+      "lyrics": "QUAL CACHAÇA VAI SER?\r\n— Hoje eu quero conhecer uma cachaça diferente!\r\n— Então chegou no lugar certo, compadre!\r\n— Olha o tamanho dessa prateleira!\r\nTem garrafa de todo formato,\r\nTem rótulo que é pintura,\r\nUmas parecem coisa antiga,\r\nOutras são pura obra de arte.\r\nTem rolha, tampa e lacre,\r\nVidro claro e vidro escuro,\r\nO compadre escolheu três,\r\nE nem olhou o conteúdo!\r\nTem cachaça branca e envelhecida,\r\nTem sabores pra descobrir,\r\nTem cachaça de cá e de lá,\r\nTem muita história por ali.\r\nUma chama pela aparência,\r\nOutra chama pela fama,\r\nE os dois diante da prateleira,\r\nSem pressa de resolver.\r\nEssa ou aquela, qual vai ser?\r\nTem tanta coisa boa pra conhecer!\r\nEssa ou aquela, pode escolher,\r\nMas desse jeito a noite vai amanhecer!\r\n— Gostei daquela de rolha!\r\n— Eu gostei daquela também!\r\n— Mas essa tem um formato bonito!\r\n— Compadre, acho que você gostou de todas, meu amigo!\r\nO garçom chega e dá risada,\r\nJá conhece a situação:\r\n— Escolham com calma, meus amigos,\r\nQue essa escolha merece atenção!\r\nEssa ou aquela, qual vai ser?\r\nTem tanta coisa boa pra conhecer!\r\nEssa ou aquela, pode escolher,\r\nMas desse jeito a noite vai amanhecer!\r\n— Compadre, hoje vai ser essa! Na próxima a gente conhece as outras!\r\n— Combinado, meu amigo, senão daqui não saímos!\r\nPorque se tem boa cachaça,\r\nTem Alma de Alambique!",
+      "audio": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/qual-cachaca-vai-ser.mp3",
+      "src": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/qual-cachaca-vai-ser.mp3",
+      "download": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/qual-cachaca-vai-ser.mp3",
+      "cover": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/capas/qual-cachaca-vai-ser.jpg",
+      "coverUrl": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/capas/qual-cachaca-vai-ser.jpg",
+      "audioPath": "musicas/qual-cachaca-vai-ser.mp3",
+      "coverPath": "capas/qual-cachaca-vai-ser.jpg",
+      "lyricsPath": "letras/qual-cachaca-vai-ser.txt",
+      "assetName": "qual-cachaca-vai-ser.mp3",
+      "available": true,
+      "downloads": 0,
+      "collection": "Alma de Alambique",
+      "createdAt": "2026-12-22T18:38:59.003Z"
+    }
+  ]
 }
