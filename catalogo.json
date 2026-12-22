@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T19:01:31.018Z",
+  "updatedAt": "2026-12-22T19:13:45.489Z",
   "items": [
     {
       "id": "qual-cachaca-vai-ser",
@@ -41,6 +41,26 @@
       "downloads": 0,
       "collection": "Alma de Alambique",
       "createdAt": "2026-12-22T19:01:31.018Z"
+    },
+    {
+      "id": "na-cachaca-elas-dao-o-tom",
+      "title": "Na Cachaça, Elas dão o Tom!",
+      "genre": "Samba",
+      "description": "Um samba contagiante que celebra as mulheres que conquistam seu espaço no universo da cachaça, com atitude, charme, personalidade e muito bom humor",
+      "lyrics": "NA CACHAÇA, ELAS DÃO O TOM!\r\nSe você pensa que cachaça\r\nÉ conversa de homem...\r\nAh, meu bem!\r\nTá precisando conhecer melhor esse universo!\r\nNesse mundo de sabores,\r\nTem mulher que é referência!\r\nQuando o assunto é cachaça,\r\nElas mostram competência!\r\nLá no meio do canavial\r\nTem mulher que sabe plantar\r\nE no alambique cuida da fermentação\r\nE conhece a arte da destilação.\r\nTem mulher no laboratório\r\nPesquisando sem parar\r\nTem quem escolha cada blend\r\nE faça a cachaça encantar!\r\nTem mulher no alambique,\r\nTem mulher no balcão,\r\nTem mulher fazendo história\r\nCom talento e perfeição!\r\nNa cachaça, elas dão o tom!\r\nElas dão o sabor!\r\nEntendem do assunto, conhecem seu valor!\r\nDa cana até o copo, fazem acontecer\r\nTem muita mulher mostrando como é que tem que ser!\r\nNa cachaça, elas dão o tom!\r\nPode acreditar!\r\nTem muita mulher fazendo a cachaça brilhar!\r\nSe é pra falar de cachaça, preste atenção:\r\nElas entendem do assunto e dão show na degustação!\r\nTem sommelier de cachaça\r\nQue sabe avaliar\r\nAroma, madeira e paladar.\r\nTem master blender e vendedora\r\nFazendo a cachaça encantar!\r\nTem pesquisadora, destiladora,\r\nTem mulher na direção,\r\nTem quem faça a cachaça\r\nConquistar outra geração!\r\nNa cachaça, elas dão o tom!\r\nElas dão o sabor!\r\nEntendem do assunto, conhecem seu valor!\r\nDa cana até o copo, fazem acontecer\r\nTem muita mulher mostrando como é que tem que ser!\r\nO sujeito chega cheio de prosa:\r\n— De cachaça eu entendo demais!\r\nEla olha, dá um sorriso:\r\n— Então me diga o que você sabe mais!\r\nEle pensa, coça a cabeça,\r\nNão consegue responder...\r\nEla chama para um brinde:\r\n— Hoje você vai aprender!\r\nNa cachaça, elas dão o tom!\r\nElas dão o sabor!\r\nSão parte dessa história, são talento e têm valor!\r\nDo campo ao laboratório, do concurso ao balcão\r\nTem mulher fazendo bonito nesse mundo de tradição!\r\nElas dão o tom!\r\nElas dão o sabor!\r\nNa cachaça, elas mostram seu valor!\r\nElas dão o tom!\r\nElas dão o sabor!\r\nNa cachaça, elas mostram seu valor!\r\nE ainda tem muita história pra contar,\r\nMuita cachaça, muita coisa pra brindar!\r\nE se tem cachaça boa,\r\nTem Alma de Alambique!",
+      "audio": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/na-cachaca-elas-dao-o-tom.mp3",
+      "src": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/na-cachaca-elas-dao-o-tom.mp3",
+      "download": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/musicas/na-cachaca-elas-dao-o-tom.mp3",
+      "cover": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/capas/na-cachaca-elas-dao-o-tom.jpg",
+      "coverUrl": "https://raw.githubusercontent.com/Almadealambique/alma-de-alambique/main/capas/na-cachaca-elas-dao-o-tom.jpg",
+      "audioPath": "musicas/na-cachaca-elas-dao-o-tom.mp3",
+      "coverPath": "capas/na-cachaca-elas-dao-o-tom.jpg",
+      "lyricsPath": "letras/na-cachaca-elas-dao-o-tom.txt",
+      "assetName": "na-cachaca-elas-dao-o-tom.mp3",
+      "available": true,
+      "downloads": 0,
+      "collection": "Alma de Alambique",
+      "createdAt": "2026-12-22T19:13:45.489Z"
     }
   ]
 }
