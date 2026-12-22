@@ -534,6 +534,53 @@ const tracks = [
 ];
 
 /* =========================================
+   CATÁLOGO DINÂMICO DO PAINEL
+   Mantém as faixas antigas e acrescenta as
+   músicas publicadas pelo painel.
+========================================= */
+
+async function loadPublicCatalog(){
+ try{
+  const response = await fetch("catalogo.json?at=" + Date.now(), {cache:"no-store"});
+  if(!response.ok) throw new Error("Não foi possível carregar catalogo.json (HTTP " + response.status + ")");
+
+  const data = await response.json();
+  if(!data || !Array.isArray(data.items)) throw new Error("Formato inválido do catalogo.json");
+
+  const existingTitles = new Set(tracks.map(track=>
+   track.title.trim().toLocaleLowerCase("pt-BR")
+  ));
+
+  data.items.forEach(item=>{
+   if(!item || !item.title) return;
+   const key = String(item.title).trim().toLocaleLowerCase("pt-BR");
+   if(existingTitles.has(key)) return;
+
+   const audioUrl = item.audio || item.src || item.download || "";
+   const coverUrl = item.cover || item.coverUrl || "";
+   if(!audioUrl || !coverUrl) return;
+
+   tracks.push({
+    title:item.title,
+    style:item.genre || item.style || "Alma de Alambique",
+    description:item.description || "",
+    cover:coverUrl,
+    src:audioUrl,
+    download:item.download || audioUrl,
+    available:item.available !== false,
+    assetName:item.assetName || "",
+    lyrics:item.lyrics || "Letra ainda não cadastrada.",
+    downloads:Number.isFinite(item.downloads) ? item.downloads : null,
+    collection:item.collection || "alambique"
+   });
+   existingTitles.add(key);
+  });
+ }catch(error){
+  console.warn("Catálogo dinâmico indisponível; exibindo catálogo local:",error);
+ }
+}
+
+/* =========================================
    CONTADOR AUTOMÁTICO DE DOWNLOADS
 ========================================= */
 
@@ -1015,9 +1062,15 @@ mobileMenuBtn.addEventListener("click",()=>{
 ========================================= */
 
 audio.volume = .8;
-renderHome();
-updateDownloadCounts();
-setInterval(updateDownloadCounts,300000);
+
+async function initializePortal(){
+ await loadPublicCatalog();
+ renderHome();
+ await updateDownloadCounts();
+ setInterval(updateDownloadCounts,300000);
+}
+
+initializePortal();
 
 </script>
 </body>
